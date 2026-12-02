@@ -4778,3 +4778,446 @@ footer {
     animation-iteration-count: infinite !important;
   }
 }
+
+/* ===== Homepage Hero v2 (homepage-v2 branch) ===== */
+.herov2 {
+  position: relative;
+  padding: 8.2rem 0 0;
+  background:
+    radial-gradient(circle at 85% 6%, rgba(185, 154, 91, 0.16), transparent 26rem),
+    radial-gradient(circle at 8% 30%, rgba(185, 154, 91, 0.07), transparent 22rem),
+    linear-gradient(180deg, #f7f4ec 0%, #f3efe6 58%, #efe9dc 100%);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.herov2::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(16, 17, 17, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(16, 17, 17, 0.035) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.65), transparent 78%);
+  pointer-events: none;
+}
+
+.herov2-inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.herov2-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  border-bottom: 1px solid rgba(16, 17, 17, 0.14);
+  padding-bottom: 1rem;
+}
+
+.herov2-eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.herov2-topbar-meta {
+  margin: 0;
+  color: rgba(16, 17, 17, 0.55);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.herov2-title {
+  max-width: none;
+  margin-top: clamp(1.6rem, 3.4vw, 2.6rem);
+  color: var(--ink);
+}
+
+.herov2-title-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.6rem;
+  line-height: 0.98;
+}
+
+.herov2-title-zh {
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: clamp(3.3rem, 8.6vw, 7.4rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.herov2-title-en {
+  font-family: "Avenir Next", "Helvetica Neue", "PingFang SC", sans-serif;
+  font-size: clamp(3.1rem, 8.2vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+@supports (-webkit-text-stroke: 1px black) {
+  .herov2-title-en {
+    color: transparent;
+    -webkit-text-stroke: 2.5px var(--ink);
+  }
+}
+
+.herov2-title-en em {
+  font-style: normal;
+  color: var(--accent);
+  -webkit-text-stroke: 0;
+}
+
+.herov2-title-sub {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: Georgia, "Times New Roman", "Songti SC", serif;
+  font-size: clamp(1.45rem, 3.2vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: rgba(16, 17, 17, 0.82);
+}
+
+.herov2-stage {
+  position: relative;
+  margin-top: clamp(1.8rem, 3.6vw, 3rem);
+  min-height: 600px;
+}
+
+.herov2-panel {
+  position: relative;
+  z-index: 2;
+  width: min(700px, 66%);
+  margin: 0 0 0 auto;
+  border: 1px solid rgba(16, 17, 17, 0.1);
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 34px 80px rgba(16, 17, 17, 0.16);
+  overflow: hidden;
+}
+
+.herov2-panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.herov2-panel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 1.25rem;
+  background: #fffdf8;
+  border-top: 1px solid rgba(16, 17, 17, 0.07);
+}
+
+.herov2-panel-meta small {
+  display: block;
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.herov2-panel-meta strong {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.herov2-panel-bar a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.15rem;
+  white-space: nowrap;
+}
+
+.herov2-chips {
+  display: contents;
+}
+
+.herov2-chip {
+  position: absolute;
+  z-index: 5;
+}
+
+.herov2-chip-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid rgba(16, 17, 17, 0.1);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  box-shadow: 0 16px 38px rgba(16, 17, 17, 0.13);
+  padding: 0.6rem 0.95rem;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.herov2-chip-body i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+
+.herov2-chip-body span {
+  color: rgba(16, 17, 17, 0.55);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.herov2-chip-body strong {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 850;
+}
+
+.herov2-chip.chip-cert { top: 2%; left: 30%; }
+.herov2-chip.chip-sample { top: 36%; left: 23%; }
+.herov2-chip.chip-factory { top: 9%; right: 1.5%; }
+.herov2-chip.chip-market { bottom: 23%; right: 5%; }
+
+.herov2-sat {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  width: 152px;
+  border: 1px solid rgba(16, 17, 17, 0.1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 22px 48px rgba(16, 17, 17, 0.14);
+  padding: 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.herov2-sat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 56px rgba(16, 17, 17, 0.18);
+}
+
+.herov2-sat img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.herov2-sat span {
+  display: block;
+  padding: 0.5rem 0.25rem 0.3rem;
+}
+
+.herov2-sat small {
+  display: block;
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.herov2-sat strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.88rem;
+}
+
+.herov2-sat.sat-snow { top: 4%; left: 0; }
+.herov2-sat.sat-kids { right: 9%; bottom: 1%; }
+
+.herov2-card {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  bottom: 4%;
+  width: min(450px, 40%);
+  border: 1px solid rgba(16, 17, 17, 0.09);
+  border-radius: 22px;
+  background: #fffdf8;
+  box-shadow: 0 30px 64px rgba(16, 17, 17, 0.15);
+  padding: clamp(1.3rem, 2.2vw, 1.7rem);
+}
+
+.herov2-card-eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.herov2-card-text {
+  margin: 0;
+  color: rgba(16, 17, 17, 0.78);
+  font-size: 1rem;
+  line-height: 1.78;
+}
+
+.herov2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.herov2 .btn.primary {
+  background: var(--ink);
+  color: var(--soft);
+}
+
+.herov2 .btn.primary:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.herov2 .btn.ghost {
+  border-color: rgba(16, 17, 17, 0.32);
+  color: var(--ink);
+}
+
+.herov2 .btn.ghost:hover {
+  border-color: var(--ink);
+}
+
+.herov2-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 2.4rem;
+  margin-top: clamp(2rem, 4vw, 3.2rem);
+  border-top: 1px solid rgba(16, 17, 17, 0.14);
+  padding: 1.15rem 0 0.4rem;
+}
+
+.herov2-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgba(16, 17, 17, 0.85);
+  font-size: 0.94rem;
+  font-weight: 750;
+}
+
+.herov2-stats span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.herov2-marquee {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  background: #0b0b0b;
+  overflow: hidden;
+  padding: 0.85rem 0;
+}
+
+.herov2-marquee-track {
+  display: flex;
+  gap: 3.2rem;
+  width: max-content;
+  animation: herov2-scroll 30s linear infinite;
+}
+
+.herov2-marquee-track span {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  white-space: nowrap;
+}
+
+@keyframes herov2-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 1020px) {
+  .herov2-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    min-height: 0;
+  }
+
+  .herov2-panel {
+    width: 100%;
+    margin: 0;
+  }
+
+  .herov2-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    order: 2;
+  }
+
+  .herov2-chip {
+    position: static;
+  }
+
+  .herov2-sat {
+    width: 118px;
+  }
+
+  .herov2-sat.sat-snow { top: 0.6rem; left: 0.6rem; }
+  .herov2-sat.sat-kids { top: 0.6rem; right: 0.6rem; bottom: auto; }
+
+  .herov2-card {
+    position: static;
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .herov2 {
+    padding-top: 6.6rem;
+  }
+
+  .herov2-topbar-meta {
+    display: none;
+  }
+
+  .herov2-title-zh { font-size: clamp(2.9rem, 15vw, 4.2rem); }
+  .herov2-title-en { font-size: clamp(2.7rem, 14vw, 3.9rem); }
+  .herov2-title-sub { letter-spacing: 0.22em; }
+
+  .herov2-sat { width: 96px; padding: 0.4rem; }
+  .herov2-sat strong { font-size: 0.78rem; }
+
+  .herov2-panel-bar { padding: 0.8rem 1rem; }
+
+  .herov2-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .herov2-marquee-track { animation: none; }
+}
