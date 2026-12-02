@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
@@ -22,7 +22,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react'
-import { motion, useMotionValue, useReducedMotion, useSpring, useTime, useTransform } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import './styles.css'
 
 const copy = {
@@ -170,94 +170,6 @@ const homeProductTagMap = {
 function homeProductTags(name) {
   return homeProductTagMap[name] || ['ODM / OEM', 'LOGO 定制', '包装定制']
 }
-
-const heroShowcaseItems = [
-  {
-    index: '01',
-    tag: 'ROAD SERIES',
-    label: '公路骑行头盔',
-    src: '/hongtu-selected/road-72ld-dark-side.jpg',
-    href: '/gallery',
-    kind: 'product',
-    tier: 'anchor',
-    mobileOrder: 0,
-    x: 4,
-    y: 10,
-    z: 228,
-    rx: 3,
-    ry: -6,
-    rz: 0,
-    scale: 1.3,
-  },
-  {
-    index: '02',
-    tag: 'URBAN SERIES',
-    label: '城市通勤头盔',
-    src: '/hongtu-selected/city-white-visor.jpg',
-    href: '/gallery',
-    kind: 'product',
-    tier: 'satellite',
-    mobileOrder: 1,
-    x: -172,
-    y: -108,
-    z: 86,
-    rx: 7,
-    ry: 14,
-    rz: -7,
-    scale: 0.86,
-  },
-  {
-    index: '03',
-    tag: 'SNOW SERIES',
-    label: '滑雪头盔',
-    src: '/hongtu-selected/snow-white-side.jpg',
-    href: '/gallery',
-    kind: 'product',
-    tier: 'satellite',
-    mobileOrder: 2,
-    x: 188,
-    y: -104,
-    z: 72,
-    rx: -4,
-    ry: -15,
-    rz: 6,
-    scale: 0.84,
-  },
-  {
-    index: '04',
-    tag: 'KIDS SERIES',
-    label: '儿童防护头盔',
-    src: '/hongtu-selected/kid-unicorn-green.jpg',
-    href: '/gallery',
-    kind: 'product',
-    tier: 'satellite',
-    mobileOrder: 3,
-    x: -196,
-    y: 96,
-    z: 34,
-    rx: 8,
-    ry: 18,
-    rz: 7,
-    scale: 0.82,
-  },
-  {
-    index: '05',
-    tag: 'SKATE SERIES',
-    label: '轮滑滑板头盔',
-    src: '/hongtu-selected/skate-black-gold.jpg',
-    href: '/gallery',
-    kind: 'product',
-    tier: 'satellite',
-    mobileOrder: 4,
-    x: 206,
-    y: 88,
-    z: 108,
-    rx: 4,
-    ry: -13,
-    rz: -5,
-    scale: 0.8,
-  },
-]
 
 const heroMarqueeItems = [
   'BICYCLE HELMET',
@@ -488,20 +400,6 @@ function Nav() {
   )
 }
 
-function useCompactHero(breakpoint = 760) {
-  const [compact, setCompact] = useState(false)
-
-  useEffect(() => {
-    const media = window.matchMedia(`(max-width: ${breakpoint}px)`)
-    const update = () => setCompact(media.matches)
-    update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
-  }, [breakpoint])
-
-  return compact
-}
-
 function LanguageSelector() {
   const handleLanguageChange = (event) => {
     const lang = event.target.value
@@ -521,268 +419,121 @@ function LanguageSelector() {
   )
 }
 
+const heroSpecChips = [
+  { label: '认证支持', value: 'CE / CPSC / ASTM', position: 'chip-cert' },
+  { label: '打样周期', value: '常规约 7 天', position: 'chip-sample' },
+  { label: '工厂占地', value: '约 10,000㎡', position: 'chip-factory' },
+  { label: '出口市场', value: '60+ 国家与地区', position: 'chip-market' },
+]
+
+const heroSatellites = [
+  { tag: 'SNOW SERIES', label: '滑雪头盔', src: '/hongtu-selected/snow-white-side.jpg', position: 'sat-snow' },
+  { tag: 'KIDS SERIES', label: '儿童防护头盔', src: '/hongtu-selected/kid-unicorn-green.jpg', position: 'sat-kids' },
+]
+
+const heroStatItems = ['2015 年成立', '约 10000㎡ 工厂', 'BSCI 工厂认证', 'CE / CPSC / ASTM 支持', 'ODM / OEM 定制量产']
+
 function Hero() {
-  const viewMode = 'spiral'
-  const [activeCard, setActiveCard] = useState(null)
   const prefersReducedMotion = useReducedMotion()
-  const compactHero = useCompactHero()
-  const stageRef = useRef(null)
-  const time = useTime()
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const smoothX = useSpring(mouseX, { stiffness: 32, damping: 22 })
-  const smoothY = useSpring(mouseY, { stiffness: 32, damping: 22 })
-  const mouseRotateY = useTransform(smoothX, [-1, 1], [-11, 11])
-  const mouseRotateX = useTransform(smoothY, [-1, 1], [8, -8])
-  const idleRotateY = useTransform(time, (t) => Math.sin(t / 2200) * (prefersReducedMotion ? 2.5 : 6))
-  const idleRotateX = useTransform(time, (t) => Math.cos(t / 2800) * (prefersReducedMotion ? 1.8 : 4.5))
-  const fieldRotateY = useTransform([mouseRotateY, idleRotateY], ([mouse, idle]) => mouse + idle)
-  const fieldRotateX = useTransform([mouseRotateX, idleRotateX], ([mouse, idle]) => mouse + idle)
-  const heroSpiralActive = viewMode === 'spiral' && !compactHero
-  const floatHeight = prefersReducedMotion ? 6 : 12
-  const showcaseItems = compactHero
-    ? [...heroShowcaseItems].sort((a, b) => a.mobileOrder - b.mobileOrder)
-    : heroShowcaseItems
-
-  const handleMouseMove = (event) => {
-    if (!heroSpiralActive || !stageRef.current) return
-    const rect = stageRef.current.getBoundingClientRect()
-    mouseX.set(((event.clientX - rect.left) / rect.width - 0.5) * 2)
-    mouseY.set(((event.clientY - rect.top) / rect.height - 0.5) * 2)
-  }
-
-  const resetMouse = () => {
-    mouseX.set(0)
-    mouseY.set(0)
-    setActiveCard(null)
-  }
-
-  const handleCardClick = (event, href) => {
-    if (!href.startsWith('#')) return
-    event.preventDefault()
-    scrollToSection(event, href.slice(1))
-  }
-
-  const orbitSlots = [
-    { x: 0, y: -2, z: 360, rx: 0, ry: 0, rz: -0.8, scale: 1.22, opacity: 1, frontness: 1 },
-    { x: 206, y: -86, z: 170, rx: -2, ry: -4.5, rz: 5.2, scale: 0.9, opacity: 0.88, frontness: 0.78 },
-    { x: 156, y: 112, z: 42, rx: 2.6, ry: -3.8, rz: -5.2, scale: 0.78, opacity: 0.72, frontness: 0.5 },
-    { x: -156, y: 110, z: 30, rx: 2.8, ry: 3.8, rz: 5.4, scale: 0.76, opacity: 0.68, frontness: 0.46 },
-    { x: -208, y: -86, z: 160, rx: -2.2, ry: 4.8, rz: -5.6, scale: 0.88, opacity: 0.84, frontness: 0.74 },
-  ]
-  const orbitTimes = [0, 0.2, 0.4, 0.6, 0.8, 1]
-  const orbitDuration = prefersReducedMotion ? 18 : 10.5
-  const getOrbitSequence = (index) => {
-    const total = orbitSlots.length
-    return Array.from({ length: total + 1 }, (_, step) => orbitSlots[(index + step) % total])
-  }
-  const getSlotFilter = (slot) => `blur(${(1 - slot.frontness) * 0.42}px) saturate(${0.84 + slot.frontness * 0.18}) brightness(${0.9 + slot.frontness * 0.12})`
-  const buildSpiralAnimation = (index, focused) => {
-    if (focused) {
-      return {
-        x: 0,
-        y: -4,
-        z: 440,
-        rotateX: 0,
-        rotateY: 0,
-        rotateZ: 0,
-        scale: 1.34,
-        opacity: 1,
-        zIndex: 900,
-        filter: 'blur(0px) saturate(1.06) brightness(1.02)',
-      }
-    }
-
-    const sequence = getOrbitSequence(index)
-    return {
-      x: sequence.map((slot) => slot.x),
-      y: sequence.map((slot) => slot.y),
-      z: sequence.map((slot) => slot.z),
-      rotateX: sequence.map((slot) => slot.rx),
-      rotateY: sequence.map((slot) => slot.ry),
-      rotateZ: sequence.map((slot) => slot.rz),
-      scale: sequence.map((slot) => slot.scale),
-      opacity: sequence.map((slot) => slot.opacity),
-      zIndex: sequence.map((slot) => Math.round(slot.z + 520)),
-      filter: sequence.map((slot) => getSlotFilter(slot)),
-    }
-  }
-
-  const renderShowcaseCard = (item, index) => {
-    const focused = !compactHero && activeCard === index
-    const spiralAnimate = buildSpiralAnimation(index, focused)
-    const cardClassName = [
-      'hero-portfolio-card',
-      item.kind === 'photo' ? 'is-photo' : 'is-product',
-      item.tier === 'anchor' ? 'is-anchor' : 'is-satellite',
-      focused ? 'is-focused' : '',
-    ].filter(Boolean).join(' ')
-    const cardBody = (
-      <>
-        <span className="hero-portfolio-card-index" aria-hidden="true">{item.index}</span>
-        <div className="hero-portfolio-card-media">
-          <img src={item.src} alt={`${item.label}预览`} loading={index > 1 ? 'lazy' : undefined} />
-        </div>
-        <span className="hero-portfolio-card-meta">
-          <small>{item.tag}</small>
-          <strong>{item.label}</strong>
-        </span>
-      </>
-    )
-    if (compactHero) {
-      return (
-        <motion.a
-          key={`${item.index}-${item.src}`}
-          className={cardClassName}
-          href={item.href}
-          aria-label={`前往${item.label}`}
-          onClick={(event) => handleCardClick(event, item.href)}
-          animate={{ y: [0, -10, 0] }}
-          transition={{ duration: 6.8 + index * 0.3, repeat: Infinity, ease: 'easeInOut', delay: index * 0.18 }}
-          style={{ zIndex: Math.round(item.z + 200) }}
-        >
-          <div className="hero-portfolio-card-inner">{cardBody}</div>
-        </motion.a>
-      )
-    }
-
-    return (
-      <motion.a
-        key={`${item.index}-${item.src}`}
-        className={cardClassName}
-        href={item.href}
-        aria-label={`前往${item.label}`}
-        onClick={(event) => handleCardClick(event, item.href)}
-        onMouseEnter={() => setActiveCard(index)}
-        onFocus={() => setActiveCard(index)}
-        onMouseLeave={() => setActiveCard(null)}
-        onBlur={() => setActiveCard(null)}
-        initial={false}
-        animate={viewMode === 'spiral' ? spiralAnimate : { x: 0, y: 0, z: 0, rotateX: 0, rotateY: 0, rotateZ: 0, scale: 1, opacity: 1, filter: 'blur(0px) saturate(1)' }}
-        transition={focused
-          ? { type: 'spring', stiffness: 150, damping: 18, mass: 0.82 }
-          : { duration: orbitDuration, repeat: Infinity, ease: 'easeInOut', times: orbitTimes }}
-        style={{ zIndex: focused ? 900 : undefined, transformStyle: 'preserve-3d' }}
-      >
-        <motion.div
-          className="hero-portfolio-card-inner"
-          animate={viewMode === 'spiral' ? {
-            y: [0, item.tier === 'anchor' ? -floatHeight : -floatHeight * 0.72, 0],
-            rotateZ: [0, index % 2 === 0 ? 2.4 : -2.6, 0],
-          } : { y: 0, rotateZ: 0 }}
-          transition={{
-            duration: 6.8 + (index % 3) * 0.7,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: index * 0.14,
-          }}
-        >
-          {cardBody}
-        </motion.div>
-      </motion.a>
-    )
-  }
+  const rise = (delay = 0) => ({
+    initial: { opacity: 0, y: 24 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
+  })
 
   return (
-    <section id="top" className="hero hero-industrial section-offset">
-      <div className="hero-bg-image" aria-hidden="true" />
-      <div className="hero-bg-overlay" aria-hidden="true" />
-      <div className="hero-bg-light" aria-hidden="true" />
-      <div className="hero-bg-grid" aria-hidden="true" />
-      <div className="hero-shell hero-content">
-        <div className="hero-copy hero-copy-animated">
-          <p className="eyebrow hero-eyebrow">{copy.companyEn}</p>
-          <div className="hero-kicker">
-            <span>Helmet Manufacturing</span>
-            <strong>ODM / OEM</strong>
-          </div>
-          <h1>
-            <span>运动头盔</span>
-            <span>ODM/OEM 定制与量产工厂</span>
-          </h1>
-          <p className="hero-sub">面向品牌方、跨境卖家与渠道客户的运动头盔制造工厂。选型、打样、认证与量产，一站对接。</p>
-          <div className="actions">
-            <a className="btn light" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>发送需求，获取报价<ArrowRight size={16} /></a>
-            <a className="btn ghost" href="/gallery">查看现有款式</a>
-          </div>
-        </div>
-        <div
-          ref={stageRef}
-          className={`hero-portfolio-stage ${viewMode === 'list' ? 'is-list' : 'is-spiral'}${compactHero ? ' is-compact' : ''}`}
-          aria-label="运动头盔首屏档案"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={resetMouse}
-        >
-          <div className="hero-portfolio-backdrop" style={{ backgroundImage: 'url("/hongtu-selected/road-72ld-dark-side.jpg")' }} aria-hidden="true" />
-          <div className="hero-portfolio-orbit" aria-hidden="true" />
-          <div className="hero-portfolio-haze" aria-hidden="true" />
-          {viewMode === 'spiral' ? (
-            <motion.div
-              className="hero-portfolio-field"
-              style={heroSpiralActive ? { rotateX: fieldRotateX, rotateY: fieldRotateY } : undefined}
-            >
-              <motion.div
-                className="hero-portfolio-spiral-orbit"
-                style={{ transformStyle: 'preserve-3d' }}
-                animate={heroSpiralActive ? { y: [-8, 8, -8], rotateZ: [-1.2, 1.1, -1.2] } : { y: 0, rotateZ: 0 }}
-                transition={heroSpiralActive ? { duration: 13, repeat: Infinity, ease: 'easeInOut' } : undefined}
+    <section id="top" className="herov2 section-offset">
+      <div className="herov2-inner">
+        <motion.div className="herov2-topbar" {...rise(0)}>
+          <p className="herov2-eyebrow">{copy.companyEn}</p>
+          <p className="herov2-topbar-meta">EST. 2015 · BSCI CERTIFIED · DONGGUAN, CHINA</p>
+        </motion.div>
+
+        <motion.h1 className="herov2-title" {...rise(0.08)}>
+          <span className="herov2-title-main">
+            <span className="herov2-title-zh">运动头盔</span>
+            <span className="herov2-title-en">ODM<em>/</em>OEM</span>
+          </span>
+          <span className="herov2-title-sub">定制与量产工厂</span>
+        </motion.h1>
+
+        <div className="herov2-stage">
+          <motion.figure className="herov2-panel" {...rise(0.16)}>
+            <img src="/hongtu-selected/road-72ld-dark-side.jpg" alt="公路骑行头盔代表款式" />
+            <figcaption className="herov2-panel-bar">
+              <span className="herov2-panel-meta">
+                <small>ROAD SERIES</small>
+                <strong>公路骑行头盔 · 代表款式</strong>
+              </span>
+              <a href="/gallery">查看图库<ArrowRight size={14} /></a>
+            </figcaption>
+          </motion.figure>
+
+          <div className="herov2-chips">
+            {heroSpecChips.map((chip, index) => (
+              <motion.span
+                key={chip.label}
+                className={`herov2-chip ${chip.position}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.35 + index * 0.08 }}
               >
-                {showcaseItems.map((item, index) => renderShowcaseCard(item, index))}
-              </motion.div>
-            </motion.div>
-          ) : (
-            <motion.div
-              className="hero-portfolio-list-grid"
-              aria-label="站内板块预览"
-              initial="hidden"
-              animate="visible"
-              variants={{ visible: { transition: { staggerChildren: 0.07 } } }}
-            >
-              {heroShowcaseItems.map((item) => (
-                <motion.a
-                  key={`list-${item.index}`}
-                  className={`hero-portfolio-card ${item.kind === 'photo' ? 'is-photo' : 'is-product'}${item.tier === 'anchor' ? ' is-anchor' : ' is-satellite'}`}
-                  href={item.href}
-                  aria-label={`前往${item.label}`}
-                  variants={{ hidden: { opacity: 0, y: 18, scale: 0.96 }, visible: { opacity: 1, y: 0, scale: 1 } }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  whileHover={prefersReducedMotion ? undefined : { y: -4, scale: 1.02 }}
-                  onClick={(event) => handleCardClick(event, item.href)}
+                <motion.span
+                  className="herov2-chip-body"
+                  animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
+                  transition={prefersReducedMotion ? undefined : { duration: 6.5 + index * 0.6, repeat: Infinity, ease: 'easeInOut', delay: index * 0.4 }}
                 >
-                  <span className="hero-portfolio-card-index" aria-hidden="true">{item.index}</span>
-                  <div className="hero-portfolio-card-media">
-                    <img src={item.src} alt={`${item.label}预览`} loading="lazy" />
-                  </div>
-                  <span className="hero-portfolio-card-meta">
-                    <small>{item.tag}</small>
-                    <strong>{item.label}</strong>
-                  </span>
-                </motion.a>
-              ))}
-            </motion.div>
-          )}
-          <div className="hero-portfolio-marquee" aria-hidden="true">
-            <div className="hero-portfolio-marquee-track">
-              {[...heroMarqueeItems, ...heroMarqueeItems].map((item, index) => (
-                <span key={`${item}-${index}`}>{item}</span>
-              ))}
-            </div>
+                  <i aria-hidden="true" />
+                  <span>{chip.label}</span>
+                  <strong>{chip.value}</strong>
+                </motion.span>
+              </motion.span>
+            ))}
           </div>
-          <p className="hero-portfolio-caption">
-            <span>产品选型档案 · 点击查看更多款式</span>
-          </p>
+
+          {heroSatellites.map((item, index) => (
+            <motion.a
+              key={item.tag}
+              href="/gallery"
+              className={`herov2-sat ${item.position}`}
+              aria-label={`查看${item.label}款式`}
+              {...rise(0.3 + index * 0.1)}
+            >
+              <img src={item.src} alt={`${item.label}预览`} loading="lazy" />
+              <span>
+                <small>{item.tag}</small>
+                <strong>{item.label}</strong>
+              </span>
+            </motion.a>
+          ))}
+
+          <motion.div className="herov2-card" {...rise(0.24)}>
+            <p className="herov2-card-eyebrow">宏途运动 · HONGTU SPORT</p>
+            <p className="herov2-card-text">面向品牌方、跨境卖家与渠道客户的运动头盔制造工厂。选型、打样、认证与量产，一站对接。</p>
+            <div className="herov2-actions">
+              <a className="btn primary" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>发送需求，获取报价<ArrowRight size={16} /></a>
+              <a className="btn ghost" href="/gallery">查看现有款式</a>
+            </div>
+          </motion.div>
         </div>
-        <div className="hero-industrial-stats" aria-label="核心信任数据">
-          {['2015 年成立', '约 10000㎡ 工厂', 'BSCI 工厂认证', 'CE / CPSC / ASTM 支持', 'ODM / OEM 定制量产'].map((item) => (
+
+        <motion.div className="herov2-stats" aria-label="核心信任数据" {...rise(0.4)}>
+          {heroStatItems.map((item) => (
             <span key={item}>{item}</span>
+          ))}
+        </motion.div>
+      </div>
+
+      <div className="herov2-marquee" aria-hidden="true">
+        <div className="herov2-marquee-track">
+          {[...heroMarqueeItems, ...heroMarqueeItems].map((item, index) => (
+            <span key={`${item}-${index}`}>{item}</span>
           ))}
         </div>
       </div>
-      <div className="hero-scroll-bridge" aria-hidden="true" />
     </section>
   )
 }
-
 function TrustStats() {
   return (
     <section className="trust-strip section-offset" aria-label="信任数据">
