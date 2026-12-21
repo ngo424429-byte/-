@@ -80,7 +80,7 @@ const img = {
 }
 
 // 首屏与分隔带素材（临时替代图，素材待用户替换）：用户提供新素材后只改这里的路径即可。
-// 当前用站内真实产品图替代 AI 黑场图，靠暗色渐变与羽化融进黑底，不改产品形态。
+// 当前用站内真实产品图替代 AI 黑场图，靠电影画幅面板与上下黑渐变融进黑底，不改产品形态。
 const heroAssets = {
   colorways: [
     { id: '72ld-black', label: '72LD 黑', src: '/hongtu-selected/road-72ld-dark-side.jpg', dot: '#1c1c1c' },
