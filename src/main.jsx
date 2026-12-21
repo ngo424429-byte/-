@@ -479,9 +479,9 @@ const heroScenes = [
     tag: 'R&D / MANUFACTURING',
     copy: ['约 10,000㎡ 工厂，BSCI 体系认证。', '从研发打样到批量交付，同一团队对接。'],
     variants: [
-      { id: 'rd', label: '研发打样', src: img.rd, alt: '宏途研发打样实拍' },
-      { id: 'forming', label: '成型产线', src: img.forming, alt: '宏途头盔成型产线实拍' },
       { id: 'workshop', label: '生产车间', src: img.workshop, alt: '宏途生产车间实拍' },
+      { id: 'forming', label: '成型产线', src: img.forming, alt: '宏途头盔成型产线实拍' },
+      { id: 'rd', label: '研发打样', src: img.rd, alt: '宏途研发打样实拍' },
     ],
   },
 ]
@@ -495,18 +495,20 @@ function Hero() {
   const [playing, setPlaying] = useState(
     () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
+  const [hovered, setHovered] = useState(false)
   const activeScene = heroScenes[scene]
   const activeVariant = variantByScene[scene]
 
-  // 自动切换：reduced-motion 不播（playing 初始即关），暂停按钮可随时停/续
+  // 自动切换：默认 6 秒一换；reduced-motion 仅决定初始不播，
+  // 暂停按钮手动停/续优先（手动播放不受 reduced-motion 拦截）；
+  // 悬停首屏暂停、移开恢复。
   useEffect(() => {
-    if (!playing) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (!playing || hovered) return undefined
     const timer = window.setTimeout(() => {
       setScene((current) => (current + 1) % heroScenes.length)
     }, HERO_SCENE_MS)
     return () => window.clearTimeout(timer)
-  }, [scene, cycle, playing])
+  }, [scene, cycle, playing, hovered])
 
   const pickScene = (index) => {
     setScene(index)
@@ -519,7 +521,12 @@ function Hero() {
   }
 
   return (
-    <section id="top" className="herov3 section-offset">
+    <section
+      id="top"
+      className={`herov3 section-offset${hovered ? ' is-hovered' : ''}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       <span className="herov3-ghost" aria-hidden="true">HONGTU</span>
       <div className="herov3-inner">
         <div className="herov3-topbar" data-hero-rise>
@@ -571,7 +578,7 @@ function Hero() {
                   src={item.src}
                   alt={isActive ? item.alt : ''}
                   aria-hidden={isActive ? undefined : true}
-                  className={isActive ? 'active' : ''}
+                  className={`herov3-img-${sceneItem.id} herov3-img-${item.id}${isActive ? ' active' : ''}`}
                   loading={sceneIndex === 0 && variantIndex === 0 ? 'eager' : 'lazy'}
                 />
               )

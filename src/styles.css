@@ -6321,3 +6321,16 @@ footer { padding-top: 3rem; }
   .herov3-stage img { transition: none; }
   .hotspot-dot::after { animation: none; opacity: 0; }
 }
+
+/* ===== v6.1 复查残留:轮播悬停暂停/城市场景全盔/研发图裁切 ===== */
+.herov3.is-hovered .herov3-scene-progress { animation-play-state: paused; }
+/* 城市场景图为统一浅灰底棚拍:contain 全盔入画,底色铺满面板不露黑边 */
+.herov3-stage img.herov3-img-city {
+  top: 0;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #e8e7e2;
+}
+/* 研发屏图:红色模型居中取景,不被底边裁 */
+.herov3-stage img.herov3-img-rd { object-position: center 48%; }
