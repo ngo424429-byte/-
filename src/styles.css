@@ -5583,3 +5583,82 @@ h1, h2 {
   .spec-table dd { font-size: 1rem; }
   .spec-divider img { height: 52vh; }
 }
+
+/* hero v3.1: one-screen compact stage (100svh), real-photo blend */
+.herov3 {
+  min-height: 100svh;
+  display: flex;
+  padding: 5.4rem 1rem 1.1rem;
+  box-sizing: border-box;
+}
+.herov3-inner {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.herov3-topbar { padding-bottom: 0.65rem; }
+.herov3-title {
+  margin-top: 1rem;
+  font-size: clamp(2.2rem, 4.6vw, 4rem);
+  line-height: 1.08;
+}
+.herov3-title span { display: inline; }
+.herov3-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 180px;
+  width: 100%;
+  max-width: 980px;
+  margin: 0.9rem auto 0;
+  overflow: hidden;
+}
+.herov3-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: brightness(0.82) contrast(1.06) saturate(0.92);
+  -webkit-mask-image: radial-gradient(ellipse 92% 96% at 50% 50%, #000 58%, transparent 99%);
+  mask-image: radial-gradient(ellipse 92% 96% at 50% 50%, #000 58%, transparent 99%);
+}
+.herov3-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7,7,7,0.55), transparent 26%, transparent 68%, rgba(7,7,7,0.88)),
+    linear-gradient(90deg, rgba(7,7,7,0.72), transparent 24%, transparent 76%, rgba(7,7,7,0.72));
+}
+.herov3-foot {
+  padding: 0.95rem 0 0;
+  gap: 1.2rem;
+}
+.herov3-copy p { margin-bottom: 0.7rem; line-height: 1.55; }
+.herov3-ghost { top: 24%; font-size: clamp(5rem, 16vw, 15rem); }
+.spec-divider img {
+  filter: brightness(0.8) contrast(1.05) saturate(0.92);
+  object-position: center 45%;
+}
+.spec-divider::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7,7,7,0.65), transparent 30%, transparent 55%, rgba(7,7,7,0.92));
+}
+.spec-divider figcaption { z-index: 1; }
+
+@media (max-width: 760px) {
+  .herov3 { padding: 5rem 0.9rem 0.9rem; }
+  .herov3-title { font-size: clamp(1.85rem, 8.6vw, 2.4rem); margin-top: 0.8rem; }
+  .herov3-title span { display: block; }
+  .herov3-stage { min-height: 150px; margin-top: 0.7rem; }
+  .herov3-foot { gap: 0.8rem; padding-top: 0.8rem; }
+  .herov3-copy p { font-size: 0.92rem; margin-bottom: 0.6rem; }
+  .herov3-colorways button { min-height: 36px; padding: 0 0.7rem; }
+  .btn.herov3-cta { min-height: 46px; justify-content: center; }
+  .herov3-ghost { top: 30%; font-size: 22vw; }
+}

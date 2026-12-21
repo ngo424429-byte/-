@@ -79,6 +79,17 @@ const img = {
   lifestyleDuo: '/hongtu-new/optimized/lifestyle-duo-standing.jpg',
 }
 
+// 首屏与分隔带素材（临时替代图，素材待用户替换）：用户提供新素材后只改这里的路径即可。
+// 当前用站内真实产品图替代 AI 黑场图，靠暗色渐变与羽化融进黑底，不改产品形态。
+const heroAssets = {
+  colorways: [
+    { id: '72ld-black', label: '72LD 黑', src: '/hongtu-selected/road-72ld-dark-side.jpg', dot: '#1c1c1c' },
+    { id: '72ld-white', label: '72LD 白', src: '/hongtu-selected/road-72ld-white-side.jpg', dot: '#f3efe6' },
+    { id: '70ld-blackgold', label: '70LD 黑金', src: '/hongtu-selected/road-70ld-black-gold.jpg', dot: '#b99a5b' },
+  ],
+  snowDivider: '/hongtu-selected/snow-black-side.jpg',
+}
+
 const stats = [
   ['2015', '成立时间'],
   ['10,000㎡', '工厂占地约'],
@@ -419,11 +430,7 @@ function LanguageSelector() {
   )
 }
 
-const heroColorways = [
-  { id: '72ld-black', label: '72LD 黑', src: '/hongtu-v3/72ld-black.webp', dot: '#1c1c1c' },
-  { id: '72ld-white', label: '72LD 白', src: '/hongtu-v3/72ld-white.webp', dot: '#f3efe6' },
-  { id: '70ld-blackgold', label: '70LD 黑金', src: '/hongtu-v3/70ld-blackgold.webp', dot: '#b99a5b' },
-]
+const heroColorways = heroAssets.colorways
 
 function Hero() {
   const [colorway, setColorway] = useState(0)
@@ -526,7 +533,7 @@ function SpecNarrative() {
       </div>
 
       <figure className="spec-divider">
-        <img src="/hongtu-v3/snow-white.webp" alt="滑雪头盔" loading="lazy" />
+        <img src={heroAssets.snowDivider} alt="滑雪头盔" loading="lazy" />
         <figcaption>
           <span>SNOW SERIES</span>
           <strong>滑雪头盔 · 可配合 ASTM / CE 测试需求</strong>
