@@ -22,12 +22,14 @@ miniprogram/
 public/assets/
 
 # Keep the product/certificate/logo assets that are referenced by src/main.jsx.
+# v7 起 logo/证书原图归档 assets-archive/，站内引用 WebP 分档变体，必须白名单放行，
+# 否则文件只在本地、部署破图（2026-12-21 v7 回归根源）。
 public/hongtu-assets/*
-!public/hongtu-assets/hongtu-072.png
-!public/hongtu-assets/hongtu-080.png
-!public/hongtu-assets/hongtu-081.png
-!public/hongtu-assets/hongtu-085.png
-!public/hongtu-assets/hongtu-086.png
+!public/hongtu-assets/hongtu-072-*.webp
+!public/hongtu-assets/hongtu-080-*.webp
+!public/hongtu-assets/hongtu-081-*.webp
+!public/hongtu-assets/hongtu-085-*.webp
+!public/hongtu-assets/hongtu-086-*.webp
 !public/hongtu-assets/hongtu-089.jpeg
 !public/hongtu-assets/hongtu-090.jpeg
 !public/hongtu-assets/hongtu-091.jpeg
