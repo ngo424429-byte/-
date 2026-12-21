@@ -14,7 +14,9 @@ import {
   Menu,
   MessageCircle,
   PackageCheck,
+  Pause,
   Phone,
+  Play,
   SearchCheck,
   Settings2,
   ShieldCheck,
@@ -447,9 +449,74 @@ function LanguageSelector() {
 
 const heroColorways = heroAssets.colorways
 
+// v6 首屏三场景（借 GPT 版场景切换版式，套站内真实图与真实口径）：
+// 公路骑行保留原色点切换，城市通勤用统一底图，研发制造用车间实拍。
+const heroScenes = [
+  {
+    id: 'road',
+    num: '01',
+    label: '公路骑行',
+    tag: 'ROAD CYCLING',
+    copy: ['面向品牌方、跨境卖家与渠道客户。', '选型、打样、认证与量产，一站对接。'],
+    variants: heroColorways.map((item) => ({ ...item, alt: `公路骑行头盔 ${item.label}` })),
+  },
+  {
+    id: 'city',
+    num: '02',
+    label: '城市通勤',
+    tag: 'URBAN COMMUTE',
+    copy: ['城市通勤与轻运动产品线，', '支持 LOGO、颜色、内衬与包装定制。'],
+    variants: [
+      { id: 'city-black', label: '城市黑', src: '/hongtu-selected/normalized/city-black-visor.jpg', dot: '#1c1c1c', alt: '城市通勤头盔 黑色款' },
+      { id: 'city-white', label: '城市白', src: '/hongtu-selected/normalized/city-white-visor.jpg', dot: '#f3efe6', alt: '城市通勤头盔 白色款' },
+      { id: 'city-white-shell', label: '城市白 · 壳体款', src: '/hongtu-selected/normalized/city-white-shell.jpg', dot: '#e7dfd0', alt: '城市通勤头盔 白色壳体款' },
+    ],
+  },
+  {
+    id: 'factory',
+    num: '03',
+    label: '研发制造',
+    tag: 'R&D / MANUFACTURING',
+    copy: ['约 10,000㎡ 工厂，BSCI 体系认证。', '从研发打样到批量交付，同一团队对接。'],
+    variants: [
+      { id: 'rd', label: '研发打样', src: img.rd, alt: '宏途研发打样实拍' },
+      { id: 'forming', label: '成型产线', src: img.forming, alt: '宏途头盔成型产线实拍' },
+      { id: 'workshop', label: '生产车间', src: img.workshop, alt: '宏途生产车间实拍' },
+    ],
+  },
+]
+
+const HERO_SCENE_MS = 6000
+
 function Hero() {
-  const [colorway, setColorway] = useState(0)
-  const active = heroColorways[colorway]
+  const [scene, setScene] = useState(0)
+  const [variantByScene, setVariantByScene] = useState([0, 0, 0])
+  const [cycle, setCycle] = useState(0)
+  const [playing, setPlaying] = useState(
+    () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const activeScene = heroScenes[scene]
+  const activeVariant = variantByScene[scene]
+
+  // 自动切换：reduced-motion 不播（playing 初始即关），暂停按钮可随时停/续
+  useEffect(() => {
+    if (!playing) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const timer = window.setTimeout(() => {
+      setScene((current) => (current + 1) % heroScenes.length)
+    }, HERO_SCENE_MS)
+    return () => window.clearTimeout(timer)
+  }, [scene, cycle, playing])
+
+  const pickScene = (index) => {
+    setScene(index)
+    setCycle((current) => current + 1)
+  }
+
+  const pickVariant = (index) => {
+    setVariantByScene((current) => current.map((value, i) => (i === scene ? index : value)))
+    setCycle((current) => current + 1)
+  }
 
   return (
     <section id="top" className="herov3 section-offset">
@@ -465,24 +532,67 @@ function Hero() {
           <span>定制与量产工厂</span>
         </h1>
 
+        <div className="herov3-scenes" data-hero-rise role="group" aria-label="切换首屏场景">
+          {heroScenes.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              className={index === scene ? 'active' : ''}
+              onClick={() => pickScene(index)}
+              aria-pressed={index === scene}
+              aria-label={`查看${item.label}场景`}
+            >
+              <span>{item.num}</span>
+              <strong>{item.label}</strong>
+              <small>{item.tag}</small>
+              {index === scene && playing && (
+                <i key={`${scene}-${cycle}`} className="herov3-scene-progress" aria-hidden="true" />
+              )}
+            </button>
+          ))}
+          <button
+            type="button"
+            className="herov3-scene-toggle"
+            onClick={() => setPlaying((current) => !current)}
+            aria-label={playing ? '暂停场景自动切换' : '继续场景自动切换'}
+            aria-pressed={!playing}
+          >
+            {playing ? <Pause size={15} /> : <Play size={15} />}
+          </button>
+        </div>
+
         <figure className="herov3-stage" data-hero-stage>
-          <img key={active.id} src={active.src} alt={`公路骑行头盔 ${active.label}`} />
+          {heroScenes.map((sceneItem, sceneIndex) =>
+            sceneItem.variants.map((item, variantIndex) => {
+              const isActive = sceneIndex === scene && variantIndex === activeVariant
+              return (
+                <img
+                  key={item.id}
+                  src={item.src}
+                  alt={isActive ? item.alt : ''}
+                  aria-hidden={isActive ? undefined : true}
+                  className={isActive ? 'active' : ''}
+                  loading={sceneIndex === 0 && variantIndex === 0 ? 'eager' : 'lazy'}
+                />
+              )
+            }),
+          )}
         </figure>
 
         <div className="herov3-foot" data-hero-rise>
           <div className="herov3-copy">
-            <p>面向品牌方、跨境卖家与渠道客户。<br />选型、打样、认证与量产，一站对接。</p>
-            <div className="herov3-colorways" role="group" aria-label="切换头盔配色">
-              {heroColorways.map((item, index) => (
+            <p>{activeScene.copy[0]}<br />{activeScene.copy[1]}</p>
+            <div className="herov3-colorways" role="group" aria-label={`切换${activeScene.label}图片`}>
+              {activeScene.variants.map((item, index) => (
                 <button
                   key={item.id}
                   type="button"
-                  className={index === colorway ? 'active' : ''}
-                  onClick={() => setColorway(index)}
-                  aria-pressed={index === colorway}
+                  className={index === activeVariant ? 'active' : ''}
+                  onClick={() => pickVariant(index)}
+                  aria-pressed={index === activeVariant}
                   aria-label={`查看${item.label}`}
                 >
-                  <i style={{ background: item.dot }} aria-hidden="true" />
+                  {item.dot && <i style={{ background: item.dot }} aria-hidden="true" />}
                   {item.label}
                 </button>
               ))}
@@ -837,6 +947,90 @@ function ProductCard({ product, delay }) {
   )
 }
 
+// v6 产品热点说明（借 GPT 版热点版式）：以真实型号 72LD 为例，
+// 文案只写通用设计语言，不编造参数、认证与性能数字。
+const productHotspots = [
+  {
+    id: 'shell',
+    num: '01',
+    title: '外壳与轮廓',
+    text: '流线轮廓与壳体比例按公路骑行场景打磨，表面可配合 LOGO、配色与贴标等品牌呈现方式，样品阶段确认最终外观。',
+    x: 52,
+    y: 13,
+  },
+  {
+    id: 'vent',
+    num: '02',
+    title: '通风设计',
+    text: '通风孔布局兼顾骑行气流与结构完整，孔型走向与壳体线条统一；具体开孔方案可结合产品定位在打样时评估。',
+    x: 42,
+    y: 26,
+  },
+  {
+    id: 'fit',
+    num: '03',
+    title: '佩戴结构',
+    text: '内衬、织带与调节系统可按目标人群和渠道定位配置，样品确认时逐项核对佩戴感受与装配细节。',
+    x: 56,
+    y: 60,
+  },
+]
+
+function ProductHotspot() {
+  const [active, setActive] = useState(0)
+  const current = productHotspots[active]
+
+  return (
+    <section id="design" className="section section-offset hotspot-section">
+      <SectionHead
+        eyebrow="Design Details"
+        title="产品设计细节，以 72LD 为例"
+        text="选型不只看外观图。外壳、通风与佩戴结构逐项确认，样品阶段把细节定下来，再进入量产。"
+      />
+      <div className="hotspot-layout">
+        <Reveal className="hotspot-stage">
+          <img src="/hongtu-selected/normalized/road-72ld-dark-side.jpg" alt="72LD 公路骑行头盔侧面" loading="lazy" />
+          {productHotspots.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              className={index === active ? 'hotspot-dot active' : 'hotspot-dot'}
+              style={{ left: `${item.x}%`, top: `${item.y}%` }}
+              onClick={() => setActive(index)}
+              aria-pressed={index === active}
+              aria-label={`查看${item.title}说明`}
+            >
+              <span>{item.num}</span>
+            </button>
+          ))}
+          <p className="hotspot-stage-note">72LD 公路骑行头盔 · 具体结构配置以样品确认为准</p>
+        </Reveal>
+        <div className="hotspot-list">
+          {productHotspots.map((item, index) => (
+            <Reveal key={item.id} delay={index * 0.04} className={index === active ? 'hotspot-item active' : 'hotspot-item'}>
+              <button type="button" onClick={() => setActive(index)} aria-pressed={index === active}>
+                <span>{item.num}</span>
+                <strong>{item.title}</strong>
+                <ChevronDown className={index === active ? 'rotate' : ''} size={17} />
+              </button>
+              {index === active && <p>{item.text}</p>}
+            </Reveal>
+          ))}
+          <Reveal delay={0.12} className="hotspot-cta">
+            <p>想看其他型号的结构细节，或拿参考图评估开发方式？</p>
+            <a className="btn ghost" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>
+              发送参考图咨询<ArrowRight size={15} />
+            </a>
+          </Reveal>
+        </div>
+      </div>
+      <p className="hotspot-current" aria-live="polite">
+        当前查看：{current.num} {current.title}
+      </p>
+    </section>
+  )
+}
+
 function ApplicationScenarios() {
   const scenarios = [
     ['Road Cycling', '公路骑行与入门训练', img.lifestyleRiding],
@@ -958,6 +1152,113 @@ function Certs() {
           </div>
         </div>
       )}
+    </section>
+  )
+}
+
+// v6 全球合作区域切换（借 GPT 版区域切换版式）：只用真实口径，
+// 不编造各区域销量、客户与占比；地球为 CSS/SVG 简化示意，非销售分布图。
+const globalRegions = [
+  {
+    id: 'global',
+    label: '全球市场',
+    tag: 'GLOBAL',
+    title: '出口 60+ 国家与地区',
+    text: '产品覆盖欧美、亚非、大洋洲等地区，与全球多家品牌商、贸易批发商、自行车实体店开展长期合作，承接各类 OEM / ODM 订单。',
+    points: ['CE / CPSC / ASTM 测试配合', 'BSCI 工厂体系认证', '出口包装与批量交付'],
+  },
+  {
+    id: 'europe',
+    label: '欧洲',
+    tag: 'EUROPE',
+    title: '按欧洲市场要求配合测试',
+    text: '面向欧洲销售的产品，可配合 CE / EN1078 等认证测试需求；具体适用标准按产品类型与销售国家逐项确认。',
+    points: ['CE / EN1078 配合方向', 'LOGO、配色与包装定制', '样品确认后再进入量产'],
+  },
+  {
+    id: 'north-america',
+    label: '北美',
+    tag: 'NORTH AMERICA',
+    title: '按北美市场要求配合测试',
+    text: '面向美国等市场，可配合 CPSC / ASTM 等测试需求；滑雪、儿童等品类按产品类型确认对应标准。',
+    points: ['CPSC / ASTM 配合方向', '儿童产品按目标市场评估', '出口包装交付'],
+  },
+  {
+    id: 'southeast-asia',
+    label: '东南亚',
+    tag: 'SOUTHEAST ASIA',
+    title: '按销售区域确认标准与配置',
+    text: '东南亚各市场要求不一，可按具体销售国家确认测试、包装与标识要求，再评估选型与打样方案。',
+    points: ['按国家确认测试要求', '现有模具快速选型', '多品类组合供货'],
+  },
+]
+
+const regionDots = [
+  { id: 'north-america', cx: 72, cy: 118 },
+  { id: 'europe', cx: 138, cy: 92 },
+  { id: 'southeast-asia', cx: 232, cy: 182 },
+]
+
+function GlobalRegions() {
+  const [active, setActive] = useState(0)
+  const region = globalRegions[active]
+  const dotActive = (id) => region.id === 'global' || region.id === id
+
+  return (
+    <section id="global" className="section section-offset global-section">
+      <SectionHead
+        eyebrow="Global Partnerships"
+        title="全球合作，按目标市场对接"
+        text="先确认销售区域，再确认认证、包装与配置。不同市场的测试要求逐项核对，不用一套方案套所有市场。"
+      />
+      <div className="global-layout">
+        <Reveal className="global-globe">
+          <svg viewBox="0 0 320 320" role="img" aria-label="全球合作区域示意图">
+            <circle cx="160" cy="160" r="140" className="globe-outline" />
+            <ellipse cx="160" cy="160" rx="96" ry="140" className="globe-line" />
+            <ellipse cx="160" cy="160" rx="48" ry="140" className="globe-line" />
+            <line x1="160" y1="20" x2="160" y2="300" className="globe-line" />
+            <path d="M39 90 Q160 118 281 90" className="globe-line" fill="none" />
+            <line x1="20" y1="160" x2="300" y2="160" className="globe-line" />
+            <path d="M39 230 Q160 202 281 230" className="globe-line" fill="none" />
+            {regionDots.map((dot) => (
+              <g key={dot.id} className={dotActive(dot.id) ? 'globe-dot active' : 'globe-dot'}>
+                <circle cx={dot.cx} cy={dot.cy} r="14" className="globe-dot-halo" />
+                <circle cx={dot.cx} cy={dot.cy} r="4.5" className="globe-dot-core" />
+              </g>
+            ))}
+          </svg>
+          <p>区域示意 · 非销售分布图</p>
+        </Reveal>
+        <div className="global-panel">
+          <div className="global-tabs" role="group" aria-label="切换合作区域">
+            {globalRegions.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                className={index === active ? 'active' : ''}
+                onClick={() => setActive(index)}
+                aria-pressed={index === active}
+              >
+                {item.label}
+                <small>{item.tag}</small>
+              </button>
+            ))}
+          </div>
+          <Reveal key={region.id} className="global-copy">
+            <h3>{region.title}</h3>
+            <p>{region.text}</p>
+            <ul>
+              {region.points.map((point) => (
+                <li key={point}><CheckCircle2 size={16} />{point}</li>
+              ))}
+            </ul>
+            <a className="btn ghost" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>
+              按目标市场咨询<ArrowRight size={15} />
+            </a>
+          </Reveal>
+        </div>
+      </div>
     </section>
   )
 }
@@ -1301,10 +1602,12 @@ function HomePage() {
       <CompanyIntro />
       <FactoryEvidence />
       <Products />
+      <ProductHotspot />
       <ApplicationScenarios />
       <About />
       <FactorySection />
       <Certs />
+      <GlobalRegions />
       <Custom />
       <FAQ />
       <Contact />
