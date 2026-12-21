@@ -419,22 +419,15 @@ function LanguageSelector() {
   )
 }
 
-const heroSpecChips = [
-  { label: '认证支持', value: 'CE / CPSC / ASTM', position: 'chip-cert' },
-  { label: '打样周期', value: '常规约 7 天', position: 'chip-sample' },
-  { label: '工厂占地', value: '约 10,000㎡', position: 'chip-factory' },
-  { label: '出口市场', value: '60+ 国家与地区', position: 'chip-market' },
+const heroColorways = [
+  { id: '72ld-black', label: '72LD 黑', src: '/hongtu-v3/72ld-black.webp', dot: '#1c1c1c' },
+  { id: '72ld-white', label: '72LD 白', src: '/hongtu-v3/72ld-white.webp', dot: '#f3efe6' },
+  { id: '70ld-blackgold', label: '70LD 黑金', src: '/hongtu-v3/70ld-blackgold.webp', dot: '#b99a5b' },
 ]
-
-const heroSatellites = [
-  { tag: 'SNOW SERIES', label: '滑雪头盔', src: '/hongtu-selected/snow-white-side.jpg', position: 'sat-snow' },
-  { tag: 'KIDS SERIES', label: '儿童防护头盔', src: '/hongtu-selected/kid-unicorn-green.jpg', position: 'sat-kids' },
-]
-
-const heroStatItems = ['2015 年成立', '约 10000㎡ 工厂', 'BSCI 工厂认证', 'CE / CPSC / ASTM 支持', 'ODM / OEM 定制量产']
 
 function Hero() {
-  const prefersReducedMotion = useReducedMotion()
+  const [colorway, setColorway] = useState(0)
+  const active = heroColorways[colorway]
   const rise = (delay = 0) => ({
     initial: { opacity: 0, y: 24 },
     animate: { opacity: 1, y: 0 },
@@ -442,98 +435,107 @@ function Hero() {
   })
 
   return (
-    <section id="top" className="herov2 section-offset">
-      <div className="herov2-inner">
-        <motion.div className="herov2-topbar" {...rise(0)}>
-          <p className="herov2-eyebrow">{copy.companyEn}</p>
-          <p className="herov2-topbar-meta">EST. 2015 · BSCI CERTIFIED · DONGGUAN, CHINA</p>
+    <section id="top" className="herov3 section-offset">
+      <span className="herov3-ghost" aria-hidden="true">HONGTU</span>
+      <div className="herov3-inner">
+        <motion.div className="herov3-topbar" {...rise(0)}>
+          <p>{copy.companyEn}</p>
+          <p className="herov3-topbar-meta">EST. 2015 · BSCI CERTIFIED · DONGGUAN, CHINA</p>
         </motion.div>
 
-        <motion.h1 className="herov2-title" {...rise(0.08)}>
-          <span className="herov2-title-main">
-            <span className="herov2-title-zh">运动头盔</span>
-            <span className="herov2-title-en">ODM<em>/</em>OEM</span>
-          </span>
-          <span className="herov2-title-sub">定制与量产工厂</span>
+        <motion.h1 className="herov3-title" {...rise(0.08)}>
+          运动头盔 <em>ODM/OEM</em>
+          <span>定制与量产工厂</span>
         </motion.h1>
 
-        <div className="herov2-stage">
-          <motion.figure className="herov2-panel" {...rise(0.16)}>
-            <img src="/hongtu-selected/road-72ld-dark-side.jpg" alt="公路骑行头盔代表款式" />
-            <figcaption className="herov2-panel-bar">
-              <span className="herov2-panel-meta">
-                <small>ROAD SERIES</small>
-                <strong>公路骑行头盔 · 代表款式</strong>
-              </span>
-              <a href="/gallery">查看图库<ArrowRight size={14} /></a>
-            </figcaption>
-          </motion.figure>
+        <motion.figure className="herov3-stage" {...rise(0.16)}>
+          <img key={active.id} src={active.src} alt={`公路骑行头盔 ${active.label}`} />
+        </motion.figure>
 
-          <div className="herov2-chips">
-            {heroSpecChips.map((chip, index) => (
-              <motion.span
-                key={chip.label}
-                className={`herov2-chip ${chip.position}`}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.35 + index * 0.08 }}
-              >
-                <motion.span
-                  className="herov2-chip-body"
-                  animate={prefersReducedMotion ? undefined : { y: [0, -7, 0] }}
-                  transition={prefersReducedMotion ? undefined : { duration: 6.5 + index * 0.6, repeat: Infinity, ease: 'easeInOut', delay: index * 0.4 }}
+        <motion.div className="herov3-foot" {...rise(0.28)}>
+          <div className="herov3-copy">
+            <p>面向品牌方、跨境卖家与渠道客户。选型、打样、认证与量产，一站对接。</p>
+            <div className="herov3-colorways" role="group" aria-label="切换头盔配色">
+              {heroColorways.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={index === colorway ? 'active' : ''}
+                  onClick={() => setColorway(index)}
+                  aria-pressed={index === colorway}
+                  aria-label={`查看${item.label}`}
                 >
-                  <i aria-hidden="true" />
-                  <span>{chip.label}</span>
-                  <strong>{chip.value}</strong>
-                </motion.span>
-              </motion.span>
-            ))}
-          </div>
-
-          {heroSatellites.map((item, index) => (
-            <motion.a
-              key={item.tag}
-              href="/gallery"
-              className={`herov2-sat ${item.position}`}
-              aria-label={`查看${item.label}款式`}
-              {...rise(0.3 + index * 0.1)}
-            >
-              <img src={item.src} alt={`${item.label}预览`} loading="lazy" />
-              <span>
-                <small>{item.tag}</small>
-                <strong>{item.label}</strong>
-              </span>
-            </motion.a>
-          ))}
-
-          <motion.div className="herov2-card" {...rise(0.24)}>
-            <p className="herov2-card-eyebrow">宏途运动 · HONGTU SPORT</p>
-            <p className="herov2-card-text">面向品牌方、跨境卖家与渠道客户的运动头盔制造工厂。选型、打样、认证与量产，一站对接。</p>
-            <div className="herov2-actions">
-              <a className="btn primary" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>发送需求，获取报价<ArrowRight size={16} /></a>
-              <a className="btn ghost" href="/gallery">查看现有款式</a>
+                  <i style={{ background: item.dot }} aria-hidden="true" />
+                  {item.label}
+                </button>
+              ))}
             </div>
-          </motion.div>
-        </div>
-
-        <motion.div className="herov2-stats" aria-label="核心信任数据" {...rise(0.4)}>
-          {heroStatItems.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
+          </div>
+          <a className="btn herov3-cta" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>
+            发送需求，获取报价<ArrowRight size={16} />
+          </a>
         </motion.div>
-      </div>
-
-      <div className="herov2-marquee" aria-hidden="true">
-        <div className="herov2-marquee-track">
-          {[...heroMarqueeItems, ...heroMarqueeItems].map((item, index) => (
-            <span key={`${item}-${index}`}>{item}</span>
-          ))}
-        </div>
       </div>
     </section>
   )
 }
+
+const specRows = [
+  ['CERTIFICATION', '认证支持', 'CE / CPSC / ASTM'],
+  ['SAMPLING', '常规打样周期', '约 7 天'],
+  ['FACTORY', '工厂占地', '约 10,000㎡'],
+  ['MARKETS', '出口国家与地区', '60+'],
+  ['SYSTEM', '工厂体系认证', 'BSCI'],
+  ['SINCE', '成立时间', '2015'],
+]
+
+const narrativeBlocks = [
+  ['01', 'PRODUCT LINES', '产品线', '自行车、城市通勤、公路、儿童、滑雪、轮滑滑板，多品类现有模具支持选型与打样。', 'products'],
+  ['02', 'FACTORY & CERTS', '工厂与认证', '约 10,000㎡ 工厂、BSCI 体系，按目标市场配合 CE / CPSC / ASTM 测试。', 'certs'],
+  ['03', 'CUSTOM PROCESS', '定制流程', '需求确认、打样确认、测试与生产、质检与出货，LOGO、颜色、内衬、包装均可定制。', 'custom'],
+]
+
+function SpecNarrative() {
+  return (
+    <section className="spec-narrative" aria-label="工厂规格与合作概览">
+      <div className="spec-narrative-inner">
+        <div className="spec-grid">
+          {narrativeBlocks.map(([num, tag, title, text, target], index) => (
+            <Reveal key={num} delay={index * 0.05} className="spec-block">
+              <p className="spec-block-tag"><span>{num}</span>{tag}</p>
+              <h2>{title}</h2>
+              <p>{text}</p>
+              <a href={`#${target}`} onClick={(event) => scrollToSection(event, target)}>
+                查看详情<ArrowRight size={14} />
+              </a>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="spec-table-wrap">
+          <p className="spec-table-head"><span>SPECIFICATION</span>工厂规格一览</p>
+          <dl className="spec-table">
+            {specRows.map(([tag, label, value]) => (
+              <div key={tag}>
+                <dt><span>{tag}</span>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      </div>
+
+      <figure className="spec-divider">
+        <img src="/hongtu-v3/snow-white.webp" alt="滑雪头盔" loading="lazy" />
+        <figcaption>
+          <span>SNOW SERIES</span>
+          <strong>滑雪头盔 · 可配合 ASTM / CE 测试需求</strong>
+        </figcaption>
+      </figure>
+    </section>
+  )
+}
+
 function TrustStats() {
   return (
     <section className="trust-strip section-offset" aria-label="信任数据">
@@ -1170,11 +1172,11 @@ function HomePage() {
     <main>
       <Nav />
       <Hero />
+      <SpecNarrative />
       <CompanyIntro />
       <FactoryEvidence />
       <Products />
       <ApplicationScenarios />
-      <TrustStats />
       <About />
       <FactorySection />
       <Certs />
