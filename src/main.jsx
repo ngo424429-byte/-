@@ -23,6 +23,15 @@ import {
   X,
 } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+
+gsap.registerPlugin(ScrollTrigger)
+
+// Lenis 实例（仅首页、非 reduced-motion 时创建），供锚点跳转复用
+let lenisInstance = null
 import './styles.css'
 
 const copy = {
@@ -323,7 +332,12 @@ function scrollToSection(event, id) {
   event.preventDefault()
   const target = document.getElementById(id)
   if (!target) return
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (lenisInstance) {
+    const offset = window.innerWidth <= 760 ? -126 : -150
+    lenisInstance.scrollTo(target, { offset, duration: 1.1 })
+  } else {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
   window.history.pushState(null, '', `#${id}`)
 }
 
@@ -342,9 +356,10 @@ function handleSectionLink(event, id) {
 }
 
 function Reveal({ children, className = '', delay = 0 }) {
+  const reduceMotion = useReducedMotion()
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -435,31 +450,26 @@ const heroColorways = heroAssets.colorways
 function Hero() {
   const [colorway, setColorway] = useState(0)
   const active = heroColorways[colorway]
-  const rise = (delay = 0) => ({
-    initial: { opacity: 0, y: 24 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] },
-  })
 
   return (
     <section id="top" className="herov3 section-offset">
       <span className="herov3-ghost" aria-hidden="true">HONGTU</span>
       <div className="herov3-inner">
-        <motion.div className="herov3-topbar" {...rise(0)}>
+        <div className="herov3-topbar" data-hero-rise>
           <p>{copy.companyEn}</p>
           <p className="herov3-topbar-meta">EST. 2015 · BSCI CERTIFIED · DONGGUAN, CHINA</p>
-        </motion.div>
+        </div>
 
-        <motion.h1 className="herov3-title" {...rise(0.08)}>
+        <h1 className="herov3-title" data-hero-rise>
           运动头盔 <em>ODM/OEM</em>
           <span>定制与量产工厂</span>
-        </motion.h1>
+        </h1>
 
-        <motion.figure className="herov3-stage" {...rise(0.16)}>
+        <figure className="herov3-stage" data-hero-stage>
           <img key={active.id} src={active.src} alt={`公路骑行头盔 ${active.label}`} />
-        </motion.figure>
+        </figure>
 
-        <motion.div className="herov3-foot" {...rise(0.28)}>
+        <div className="herov3-foot" data-hero-rise>
           <div className="herov3-copy">
             <p>面向品牌方、跨境卖家与渠道客户。选型、打样、认证与量产，一站对接。</p>
             <div className="herov3-colorways" role="group" aria-label="切换头盔配色">
@@ -481,7 +491,7 @@ function Hero() {
           <a className="btn herov3-cta" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>
             发送需求，获取报价<ArrowRight size={16} />
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -489,11 +499,11 @@ function Hero() {
 
 const specRows = [
   ['CERTIFICATION', '认证支持', 'CE / CPSC / ASTM'],
-  ['SAMPLING', '常规打样周期', '约 7 天'],
-  ['FACTORY', '工厂占地', '约 10,000㎡'],
-  ['MARKETS', '出口国家与地区', '60+'],
+  ['SAMPLING', '常规打样周期', '约 7 天', { value: 7, prefix: '约 ', suffix: ' 天' }],
+  ['FACTORY', '工厂占地', '约 10,000㎡', { value: 10000, prefix: '约 ', suffix: '㎡', comma: true }],
+  ['MARKETS', '出口国家与地区', '60+', { value: 60, suffix: '+' }],
   ['SYSTEM', '工厂体系认证', 'BSCI'],
-  ['SINCE', '成立时间', '2015'],
+  ['SINCE', '成立时间', '2015', { value: 2015 }],
 ]
 
 const narrativeBlocks = [
@@ -501,6 +511,105 @@ const narrativeBlocks = [
   ['02', 'FACTORY & CERTS', '工厂与认证', '约 10,000㎡ 工厂、BSCI 体系，按目标市场配合 CE / CPSC / ASTM 测试。', 'certs'],
   ['03', 'CUSTOM PROCESS', '定制流程', '需求确认、打样确认、测试与生产、质检与出货，LOGO、颜色、内衬、包装均可定制。', 'custom'],
 ]
+
+
+// Marquee / Number Ticker：借鉴 Magic UI（MIT）同名组件技法自行实现，未引入整库。
+const marqueeItems = ['CE', 'CPSC', 'ASTM', 'BSCI', 'EST. 2015', '出口 60+ 国家与地区', '打样约 7 天', 'ODM / OEM']
+
+function Marquee() {
+  const row = (hidden) => (
+    <div className="marquee-row" aria-hidden={hidden || undefined}>
+      {marqueeItems.map((item) => (
+        <span key={item} className="marquee-item">{item}<i aria-hidden="true">◆</i></span>
+      ))}
+    </div>
+  )
+  return (
+    <div className="marquee" aria-label="认证与工厂要点">
+      <div className="marquee-track">
+        {row(false)}
+        {row(true)}
+      </div>
+    </div>
+  )
+}
+
+function NumberTicker({ value, prefix = '', suffix = '', comma = false, fallback }) {
+  const ref = React.useRef(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const format = (n) => `${prefix}${comma ? Math.round(n).toLocaleString('en-US') : Math.round(n)}${suffix}`
+    const state = { n: 0 }
+    const tween = gsap.to(state, {
+      n: value,
+      duration: 1.4,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+      onUpdate: () => { el.textContent = format(state.n) },
+      onComplete: () => { el.textContent = fallback },
+    })
+    return () => { tween.scrollTrigger?.kill(); tween.kill() }
+  }, [value, prefix, suffix, comma, fallback])
+  return <span ref={ref}>{fallback}</span>
+}
+
+// 首页动效：Lenis 平滑滚动 + GSAP 入场/显现/视差。reduced-motion 时整体不启用，内容默认可见。
+function useSiteMotion() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const mobile = window.innerWidth <= 760
+
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
+    lenisInstance = lenis
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = (time) => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+
+    const ctx = gsap.context(() => {
+      // 首屏入场：标题升起、画幅轻缩放、色点与 CTA 淡入（总时长 ≤1.2s）
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      tl.from('[data-hero-rise]', { opacity: 0, y: 26, duration: 0.7, stagger: 0.09 }, 0)
+        .from('[data-hero-stage]', { opacity: 0, scale: 0.985, duration: 0.9 }, 0.08)
+        .from('[data-hero-stage] img', { scale: 1.06, duration: 1.1 }, 0.08)
+
+      // 首屏画幅滚动视差（移动端幅度减半）
+      gsap.to('[data-hero-stage] img', {
+        yPercent: mobile ? 3 : 6,
+        ease: 'none',
+        scrollTrigger: { trigger: '.herov3', start: 'top top', end: 'bottom top', scrub: true },
+      })
+
+      // 规格表行 stagger 显现
+      gsap.from('.spec-table > div', {
+        opacity: 0,
+        y: 18,
+        duration: 0.55,
+        stagger: 0.07,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: '.spec-table', start: 'top 85%', once: true },
+      })
+
+      // 雪盔分隔带视差
+      gsap.fromTo('.spec-divider img',
+        { yPercent: mobile ? -2.5 : -5 },
+        {
+          yPercent: mobile ? 2.5 : 5,
+          ease: 'none',
+          scrollTrigger: { trigger: '.spec-divider', start: 'top bottom', end: 'bottom top', scrub: true },
+        })
+    })
+
+    return () => {
+      ctx.revert()
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+      if (lenisInstance === lenis) lenisInstance = null
+    }
+  }, [])
+}
 
 function SpecNarrative() {
   return (
@@ -522,10 +631,10 @@ function SpecNarrative() {
         <Reveal className="spec-table-wrap">
           <p className="spec-table-head"><span>SPECIFICATION</span>工厂规格一览</p>
           <dl className="spec-table">
-            {specRows.map(([tag, label, value]) => (
+            {specRows.map(([tag, label, value, ticker]) => (
               <div key={tag}>
                 <dt><span>{tag}</span>{label}</dt>
-                <dd>{value}</dd>
+                <dd>{ticker ? <NumberTicker {...ticker} fallback={value} /> : value}</dd>
               </div>
             ))}
           </dl>
@@ -1167,6 +1276,7 @@ function GalleryPage() {
 }
 
 function HomePage() {
+  useSiteMotion()
   useEffect(() => {
     if (!window.location.hash) return
     const id = window.location.hash.slice(1)
@@ -1179,6 +1289,7 @@ function HomePage() {
     <main>
       <Nav />
       <Hero />
+      <Marquee />
       <SpecNarrative />
       <CompanyIntro />
       <FactoryEvidence />
