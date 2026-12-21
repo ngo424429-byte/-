@@ -5985,8 +5985,8 @@ footer { padding-top: 3rem; }
 }
 .faq-section .section-head .lead { max-width: 44em; text-wrap: balance; }
 
-/* 4. 产品卡盔体占比:内边距7%→3% */
-.product-line-card > a img, .gallery-image-button img, .product-image-main img { padding: 3%; }
+/* 4. 产品卡盔体占比:v5.2 产品图已统一重构图(4:3画布/盔体居中/占比拉齐),容器不再叠加内边距 */
+.product-line-card > a img, .gallery-image-button img, .product-image-main img { padding: 0; }
 
 /* 5. 小项 */
 .gallery-nav > div > a:not(.nav-cta) { color: #f3efe6; }
