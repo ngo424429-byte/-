@@ -133,7 +133,7 @@ const products = [
   ['城市通勤头盔', '适合城市骑行、日常通勤、轻运动品牌与跨境渠道客户。', '城市通勤、共享出行、日常骑行', 'LOGO、颜色、内衬、织带、包装', '可根据目标市场配合测试', '支持现有模具快速打样', ['/hongtu-selected/normalized/city-black-visor.jpg', '/hongtu-selected/normalized/city-white-visor.jpg', '/hongtu-selected/normalized/city-white-shell.jpg', '/hongtu-selected/normalized/bike-white-side.jpg', '/hongtu-selected/normalized/road-70ld-white-side.jpg']],
   ['公路骑行头盔', '适合骑行装备品牌、俱乐部渠道和训练入门产品线。', '公路骑行、周末训练、运动渠道', '外壳配色、LOGO、内衬、织带', '可配合 CE / CPSC 等测试需求', '可按项目评估开发方式', ['/hongtu-selected/normalized/road-72ld-dark-side.jpg', '/hongtu-selected/normalized/road-72ld-white-side.jpg', '/hongtu-selected/normalized/road-72ld-black-side.jpg', '/hongtu-selected/normalized/road-70ld-black-gold.jpg', '/hongtu-selected/normalized/road-70ld-blue-01.jpg']],
   ['儿童头盔', '适合儿童运动、防护用品、平衡车和礼品渠道客户。', '儿童骑行、平衡车、滑行运动', '图案、尺码、内衬、包装', '按目标市场配合儿童产品测试', '现有款可快速评估打样', ['/hongtu-selected/normalized/kid-animal-blue.jpg', '/hongtu-selected/normalized/kid-unicorn-orange.jpg', '/hongtu-selected/normalized/kid-unicorn-green.jpg', '/hongtu-selected/normalized/skate-black-pink.jpg', '/hongtu-selected/normalized/skate-black-gold.jpg']],
-  ['滑雪头盔', '适合雪具品牌、户外渠道和季节性运动产品采购。', '滑雪、户外运动、防护用品', 'LOGO、内衬、风镜、包装', '可配合 ASTM / CE 等测试需求', '根据结构配置评估打样', ['/hongtu-selected/normalized/snow-black-side.jpg', '/hongtu-selected/normalized/snow-white-side.jpg', '/hongtu-selected/normalized/snow-pink-side.jpg', '/hongtu-selected/normalized/city-white-shell.jpg', '/hongtu-selected/normalized/city-black-visor.jpg']],
+  ['滑雪头盔', '适合雪具品牌、户外渠道和季节性运动产品采购。', '滑雪、户外运动、防护用品', 'LOGO、内衬、风镜、包装', '可配合 ASTM / CE 等测试需求', '根据结构配置评估打样', ['/hongtu-selected/normalized/snow-pink-side.jpg', '/hongtu-selected/normalized/snow-white-side.jpg', '/hongtu-selected/normalized/city-white-shell.jpg', '/hongtu-selected/normalized/city-black-visor.jpg']],
   ['轮滑 / 滑板头盔', '适合青少年运动、线下零售、跨境平台和渠道客户。', '轮滑、滑板、平衡车、轻运动', '颜色、LOGO、织带、包装', '可根据销售区域配合测试', '支持批量与多尺码方案', ['/hongtu-selected/normalized/skate-black-pink.jpg', '/hongtu-selected/normalized/skate-black-gold.jpg', '/hongtu-selected/normalized/kid-animal-blue.jpg', '/hongtu-selected/normalized/kid-unicorn-green.jpg', '/hongtu-selected/normalized/city-white-shell.jpg']],
 ]
 
@@ -646,6 +646,7 @@ function SpecNarrative() {
         <figcaption>
           <span>SNOW SERIES</span>
           <strong>滑雪头盔 · 可配合 ASTM / CE 测试需求</strong>
+          <small>CE / CPSC / ASTM · BSCI · EST. 2015</small>
         </figcaption>
       </figure>
     </section>

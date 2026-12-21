@@ -5945,3 +5945,61 @@ footer { padding-top: 3rem; }
 @media (prefers-reduced-motion: reduce) {
   .spec-divider img { transform: none; }
 }
+
+/* ===== v5.1 复查残留修复 ===== */
+/* 1. 工厂能力卡:解除旧44px两列网格,实拍横幅+全宽标题正文 */
+.capability-lines { gap: 1rem; border: 0; }
+.capability-lines .capability-card {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0;
+  padding: 0 0 1.25rem; border: 1px solid rgba(243,239,230,.14); border-radius: 10px;
+  background: rgba(255,255,255,.025); overflow: hidden;
+}
+.capability-lines .capability-photo {
+  width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; margin: 0 0 1rem;
+}
+.capability-lines .capability-index,
+.capability-lines .capability-card h3,
+.capability-lines .capability-card p { grid-column: auto; margin-inline: 1.2rem; width: auto; }
+.capability-lines .capability-card h3 { margin-top: .35rem; margin-bottom: .45rem; white-space: nowrap; }
+.capability-lines .capability-card p { margin-top: 0; line-height: 1.75; }
+
+/* 2. 跑马灯:显式恢复动画,防旧规则/全局规则覆盖 */
+.marquee .marquee-track {
+  animation-name: marquee-scroll;
+  animation-duration: 42s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  will-change: transform;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* 3. 标题衬线残留:高优先级选择器逐个压回无衬线粗体 */
+.section-head h2, #products .section-head h2, .faq-section .section-head h2,
+.intro-card h2, .project-start-copy h2, .process-client-panel h3,
+.factory-proof-copy h3, .wechat-modal-panel h2, .gallery-hero h1,
+.gallery-inquiry-panel h2, .not-found-panel h1, .spec-block h2,
+.contact-copy h2, footer h2, footer h3 {
+  font-family: "Avenir Next","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+  font-weight: 800; letter-spacing: -0.01em;
+}
+.faq-section .section-head .lead { max-width: 44em; text-wrap: balance; }
+
+/* 4. 产品卡盔体占比:内边距7%→3% */
+.product-line-card > a img, .gallery-image-button img, .product-image-main img { padding: 3%; }
+
+/* 5. 小项 */
+.gallery-nav > div > a:not(.nav-cta) { color: #f3efe6; }
+.process-roadmap { margin-left: 1.4rem; }
+.spec-divider figcaption { max-width: min(42%, 34rem); gap: .55rem; }
+.spec-divider figcaption small {
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; color: #6f6a61;
+}
+@media (max-width: 760px) {
+  .capability-lines { grid-template-columns: 1fr; }
+  .process-roadmap { margin-left: 1rem; }
+  .spec-divider figcaption { max-width: 48%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee .marquee-track { animation: none; }
+}
