@@ -495,20 +495,20 @@ function Hero() {
   const [playing, setPlaying] = useState(
     () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
-  const [hovered, setHovered] = useState(false)
+  const [controlsHovered, setControlsHovered] = useState(false)
   const activeScene = heroScenes[scene]
   const activeVariant = variantByScene[scene]
 
   // 自动切换：默认 6 秒一换；reduced-motion 仅决定初始不播，
   // 暂停按钮手动停/续优先（手动播放不受 reduced-motion 拦截）；
-  // 悬停首屏暂停、移开恢复。
+  // 仅悬停场景条/控制区时暂停，普通浏览首屏不打断轮换。
   useEffect(() => {
-    if (!playing || hovered) return undefined
+    if (!playing || controlsHovered) return undefined
     const timer = window.setTimeout(() => {
       setScene((current) => (current + 1) % heroScenes.length)
     }, HERO_SCENE_MS)
     return () => window.clearTimeout(timer)
-  }, [scene, cycle, playing, hovered])
+  }, [scene, cycle, playing, controlsHovered])
 
   const pickScene = (index) => {
     setScene(index)
@@ -523,9 +523,7 @@ function Hero() {
   return (
     <section
       id="top"
-      className={`herov3 section-offset${hovered ? ' is-hovered' : ''}`}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      className={`herov3 section-offset${controlsHovered ? ' is-controls-hovered' : ''}`}
     >
       <span className="herov3-ghost" aria-hidden="true">HONGTU</span>
       <div className="herov3-inner">
@@ -539,7 +537,14 @@ function Hero() {
           <span>定制与量产工厂</span>
         </h1>
 
-        <div className="herov3-scenes" data-hero-rise role="group" aria-label="切换首屏场景">
+        <div
+          className="herov3-scenes"
+          data-hero-rise
+          role="group"
+          aria-label="切换首屏场景"
+          onMouseEnter={() => setControlsHovered(true)}
+          onMouseLeave={() => setControlsHovered(false)}
+        >
           {heroScenes.map((item, index) => (
             <button
               key={item.id}
