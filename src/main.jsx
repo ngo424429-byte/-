@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowRight,
@@ -19,7 +19,6 @@ import {
   Play,
   SearchCheck,
   Settings2,
-  ShieldCheck,
   Sparkles,
   Wrench,
   X,
@@ -35,63 +34,15 @@ gsap.registerPlugin(ScrollTrigger)
 // Lenis 实例（仅首页、非 reduced-motion 时创建），供锚点跳转复用
 let lenisInstance = null
 import './styles.css'
+import {
+  copy, navItems, languageOptions, translateUrl, img, products,
+  setMetaDescription, imgProps,
+} from './data.js'
+import { useModalA11y } from './useModalA11y.js'
 
-const copy = {
-  company: '东莞市宏途运动用品有限公司',
-  companyEn: 'Dongguan Hongtu Sporting Goods Co., Ltd.',
-  contact: '提交合作需求',
-  email: '906714419@qq.com',
-  phone: '15360031954',
-  contactPerson: '戴先生',
-  address: '中国广东省东莞市',
-}
+// 图库页懒加载分包：首页首屏不下载图库代码
+const GalleryPage = lazy(() => import('./GalleryPage.jsx'))
 
-const navItems = [
-  { id: 'top', label: '首页', href: '/#top', type: 'section' },
-  { id: 'about', label: '公司实力', href: '/#about', type: 'section' },
-  { id: 'gallery', label: '产品图库', href: '/gallery', type: 'page' },
-  { id: 'factory', label: '生产能力', href: '/#factory', type: 'section' },
-  { id: 'certs', label: '认证体系', href: '/#certs', type: 'section' },
-  { id: 'custom', label: '定制服务', href: '/#custom', type: 'section' },
-  { id: 'contact', label: '联系我们', href: '/#contact', type: 'section' },
-]
-
-const languageOptions = [
-  ['zh', '中文'],
-  ['en', 'English'],
-  ['es', 'Español'],
-  ['fr', 'Français'],
-  ['de', 'Deutsch'],
-  ['ja', '日本語'],
-  ['ko', '한국어'],
-  ['ru', 'Русский'],
-]
-
-function translateUrl(lang) {
-  if (typeof window === 'undefined') return '#'
-  if (lang === 'zh') return `${window.location.origin}${window.location.pathname}${window.location.hash}`
-  return `https://translate.google.com/translate?sl=zh-CN&tl=${lang}&u=${encodeURIComponent(window.location.href)}`
-}
-
-const img = {
-  hero: '/hongtu-new/optimized/hero-factory-building.jpg',
-  reception: '/hongtu-new/optimized/company-reception-clean.jpg',
-  rd: '/hongtu-new/optimized/rd-screen.jpg',
-  forming: '/hongtu-new/optimized/forming-line.jpg',
-  machine: '/hongtu-new/optimized/machine-room.jpg',
-  screenPrint: '/hongtu-new/optimized/screen-print.jpg',
-  workshop: '/hongtu-new/optimized/workshop-wide.jpg',
-  equipment: '/hongtu-new/optimized/equipment-room.jpg',
-  logo: '/hongtu-assets/hongtu-072.png',
-  wechatQr: '/hongtu-new/wechat-qr-crop.jpg',
-  lifestyleGallery: '/hongtu-new/optimized/lifestyle-gallery-hero.jpg',
-  lifestyleRiding: '/hongtu-new/optimized/lifestyle-riding-pair.jpg',
-  lifestyleFemale: '/hongtu-new/optimized/lifestyle-female-rider.jpg',
-  lifestyleDuo: '/hongtu-new/optimized/lifestyle-duo-standing.jpg',
-}
-
-// 首屏与分隔带素材（临时替代图，素材待用户替换）：用户提供新素材后只改这里的路径即可。
-// 当前用站内真实产品图替代 AI 黑场图，靠电影画幅面板与上下黑渐变融进黑底，不改产品形态。
 const heroAssets = {
   colorways: [
     { id: '72ld-black', label: '72LD 黑', src: '/hongtu-selected/road-72ld-dark-side.jpg', dot: '#1c1c1c' },
@@ -100,14 +51,6 @@ const heroAssets = {
   ],
   snowDivider: '/hongtu-selected/normalized/snow-pink-side.jpg',
 }
-
-const stats = [
-  ['2015', '成立时间'],
-  ['10,000㎡', '工厂占地约'],
-  ['60+', '出口国家与地区'],
-  ['BSCI', '工厂体系认证'],
-  ['ODM / OEM', '品牌定制与量产支持'],
-]
 
 const companyIntro = [
   '东莞市宏途运动用品有限公司成立于 2015 年，工厂占地约 10000 平方米，拥有 BSCI 认证，以及 CE / CPSC / ASTM 等多项认证检测资料。',
@@ -130,56 +73,6 @@ const projectStartItems = [
   ['04', '订单预期', '预计数量、认证需求和期望交期'],
 ]
 
-const products = [
-  ['自行车头盔', '适合骑行品牌、跨境渠道和运动零售客户。', '城市骑行、公路入门、日常运动', 'LOGO、颜色、内衬、织带、包装', '可配合 CE / CPSC 等测试需求', '支持现有模具快速打样', ['/hongtu-selected/normalized/road-70ld-blue-01.jpg', '/hongtu-selected/normalized/road-70ld-white-01.jpg', '/hongtu-selected/normalized/road-72ld-dark-side.jpg', '/hongtu-selected/normalized/bike-black-front.jpg', '/hongtu-selected/normalized/bike-white-side.jpg']],
-  ['城市通勤头盔', '适合城市骑行、日常通勤、轻运动品牌与跨境渠道客户。', '城市通勤、共享出行、日常骑行', 'LOGO、颜色、内衬、织带、包装', '可根据目标市场配合测试', '支持现有模具快速打样', ['/hongtu-selected/normalized/city-black-visor.jpg', '/hongtu-selected/normalized/city-white-visor.jpg', '/hongtu-selected/normalized/city-white-shell.jpg', '/hongtu-selected/normalized/bike-white-side.jpg', '/hongtu-selected/normalized/road-70ld-white-side.jpg']],
-  ['公路骑行头盔', '适合骑行装备品牌、俱乐部渠道和训练入门产品线。', '公路骑行、周末训练、运动渠道', '外壳配色、LOGO、内衬、织带', '可配合 CE / CPSC 等测试需求', '可按项目评估开发方式', ['/hongtu-selected/normalized/road-72ld-dark-side.jpg', '/hongtu-selected/normalized/road-72ld-white-side.jpg', '/hongtu-selected/normalized/road-72ld-black-side.jpg', '/hongtu-selected/normalized/road-70ld-black-gold.jpg', '/hongtu-selected/normalized/road-70ld-blue-01.jpg']],
-  ['儿童头盔', '适合儿童运动、防护用品、平衡车和礼品渠道客户。', '儿童骑行、平衡车、滑行运动', '图案、尺码、内衬、包装', '按目标市场配合儿童产品测试', '现有款可快速评估打样', ['/hongtu-selected/normalized/kid-animal-blue.jpg', '/hongtu-selected/normalized/kid-unicorn-orange.jpg', '/hongtu-selected/normalized/kid-unicorn-green.jpg', '/hongtu-selected/normalized/skate-black-pink.jpg', '/hongtu-selected/normalized/skate-black-gold.jpg']],
-  ['滑雪头盔', '适合雪具品牌、户外渠道和季节性运动产品采购。', '滑雪、户外运动、防护用品', 'LOGO、内衬、风镜、包装', '可配合 ASTM / CE 等测试需求', '根据结构配置评估打样', ['/hongtu-selected/normalized/snow-pink-side.jpg', '/hongtu-selected/normalized/snow-white-side.jpg', '/hongtu-selected/normalized/city-white-shell.jpg', '/hongtu-selected/normalized/city-black-visor.jpg']],
-  ['轮滑 / 滑板头盔', '适合青少年运动、线下零售、跨境平台和渠道客户。', '轮滑、滑板、平衡车、轻运动', '颜色、LOGO、织带、包装', '可根据销售区域配合测试', '支持批量与多尺码方案', ['/hongtu-selected/normalized/skate-black-pink.jpg', '/hongtu-selected/normalized/skate-black-gold.jpg', '/hongtu-selected/normalized/kid-animal-blue.jpg', '/hongtu-selected/normalized/kid-unicorn-green.jpg', '/hongtu-selected/normalized/city-white-shell.jpg']],
-]
-
-const galleryItems = products.flatMap(([category, desc, scene, custom, cert, dev, gallery], categoryIndex) =>
-  gallery.map((src, imageIndex) => ({
-    id: `HT-${String(categoryIndex + 1).padStart(2, '0')}-${String(imageIndex + 1).padStart(2, '0')}`,
-    category,
-    desc,
-    scene,
-    custom,
-    cert,
-    dev,
-    src,
-  })),
-)
-
-const galleryCategories = ['全部', ...products.map(([category]) => category)]
-
-const gallerySummaryMap = {
-  自行车头盔: '适合骑行品牌、跨境渠道和入门产品线。',
-  城市通勤头盔: '适合城市骑行、日常通勤与轻运动场景。',
-  公路骑行头盔: '适合公路入门、俱乐部渠道和训练产品线。',
-  儿童头盔: '适合儿童骑行、滑板和日常安全防护。',
-  滑雪头盔: '适合滑雪、户外运动与冬季装备渠道。',
-  '轮滑 / 滑板头盔': '适合滑板、轮滑、校园和运动渠道。',
-}
-
-const galleryTagMap = {
-  自行车头盔: ['骑行品牌', 'LOGO 定制', 'CE / CPSC', 'ODM / OEM'],
-  城市通勤头盔: ['城市骑行', '包装定制', 'LOGO 定制', '快速打样'],
-  公路骑行头盔: ['公路入门', '运动渠道', 'CE / CPSC', '配色定制'],
-  儿童头盔: ['儿童骑行', '图案定制', '包装定制', '测试配合'],
-  滑雪头盔: ['滑雪户外', '风镜配置', 'ASTM / CE', '冬季渠道'],
-  '轮滑 / 滑板头盔': ['滑板轮滑', '多尺码', 'LOGO 定制', '渠道客户'],
-}
-
-function gallerySummary(item) {
-  return gallerySummaryMap[item.category] || item.desc
-}
-
-function galleryTags(item) {
-  return (galleryTagMap[item.category] || ['ODM / OEM', 'LOGO 定制', '包装定制', '测试配合']).slice(0, 4)
-}
-
 const homeProductTagMap = {
   自行车头盔: ['ODM / OEM', 'LOGO 定制', 'CE / CPSC'],
   城市通勤头盔: ['城市骑行', '包装定制', '快速打样'],
@@ -192,15 +85,6 @@ const homeProductTagMap = {
 function homeProductTags(name) {
   return homeProductTagMap[name] || ['ODM / OEM', 'LOGO 定制', '包装定制']
 }
-
-const heroMarqueeItems = [
-  'BICYCLE HELMET',
-  'URBAN HELMET',
-  'SNOW HELMET',
-  'KIDS HELMET',
-  'ODM / OEM',
-  'GALLERY',
-]
 
 const productionSteps = [
   ['01', '需求确认', '确认产品类型、目标市场、参考款式、定制方向和预计数量。'],
@@ -278,58 +162,6 @@ const inquiryMailBody = [
 
 const mailtoInquiry = `mailto:${copy.email}?subject=${encodeURIComponent('Helmet ODM/OEM Inquiry')}&body=${encodeURIComponent(inquiryMailBody)}`
 
-function setMetaDescription(content) {
-  if (typeof document === 'undefined') return
-  let meta = document.querySelector('meta[name="description"]')
-  if (!meta) {
-    meta = document.createElement('meta')
-    meta.name = 'description'
-    document.head.appendChild(meta)
-  }
-  meta.setAttribute('content', content)
-}
-
-function productInquiryHref(item) {
-  const body = [
-    `Product ID: ${item.id}`,
-    `Product category: ${item.category}`,
-    'Target market:',
-    'Estimated quantity:',
-    'Customization needs:',
-    'Certification requirements:',
-    'Expected delivery time:',
-    'Contact name:',
-    'Phone / WhatsApp / WeChat:',
-  ].join('\n')
-
-  return `mailto:${copy.email}?subject=${encodeURIComponent(`Helmet ODM/OEM Inquiry - ${item.id}`)}&body=${encodeURIComponent(body)}`
-}
-
-function procurementFields({ name, scene, custom, cert, dev }) {
-  const marketMap = {
-    自行车头盔: '欧洲 / 美国 / 日本 / 其他市场',
-    城市通勤头盔: '城市通勤、跨境平台、线下渠道',
-    公路骑行头盔: '骑行品牌、运动渠道、俱乐部客户',
-    儿童头盔: '儿童用品、平衡车、礼品及防护渠道',
-    滑雪头盔: '雪具品牌、户外渠道、季节性采购',
-    '轮滑 / 滑板头盔': '青少年运动、线下零售、跨境渠道',
-  }
-
-  return [
-    ['适用客户', name.includes('儿童') ? '儿童运动品牌、渠道商、礼品客户' : '品牌方、采购商、跨境卖家、渠道客户'],
-    ['适用市场', marketMap[name] || '按目标市场确认'],
-    ['外壳工艺', '按具体款式确认'],
-    ['尺寸范围', '按具体款式确认'],
-    ['重量范围', '按产品和配置确认'],
-    ['可定制内容', custom],
-    ['认证方向', cert],
-    ['起订量', '按款式、定制复杂度和包装需求确认'],
-    ['打样周期', dev.includes('快速') ? '常规打样约 7 天，复杂项目另行确认' : '按产品和定制复杂度确认'],
-    ['包装方式', '彩盒、说明书、吊牌、外箱标签可评估定制'],
-    ['适用场景', scene],
-  ]
-}
-
 function scrollToSection(event, id) {
   event.preventDefault()
   const target = document.getElementById(id)
@@ -341,11 +173,6 @@ function scrollToSection(event, id) {
     target.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
   window.history.pushState(null, '', `#${id}`)
-}
-
-function goToHomeContact(event) {
-  event.preventDefault()
-  window.location.href = '/#contact'
 }
 
 function handleSectionLink(event, id) {
@@ -394,7 +221,7 @@ function Nav() {
     <header className="site-nav">
       <nav>
         <a href="/#top" className="brand" onClick={(event) => handleJump(event, navItems[0])}>
-          <img src={img.logo} alt="Hongtu Sport logo" />
+          <img {...imgProps(img.logo, '96px')} alt="Hongtu Sport logo" />
           <span>HONGTU</span>
         </a>
         <div className="nav-links">
@@ -404,7 +231,7 @@ function Nav() {
         </div>
         <LanguageSelector />
         <a className="nav-cta" href="/#contact" onClick={(event) => handleJump(event, navItems[6])}>获取报价</a>
-        <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="打开导航菜单">
+        <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label={open ? '关闭导航菜单' : '打开导航菜单'} aria-expanded={open}>
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </nav>
@@ -498,6 +325,23 @@ function Hero() {
   const [controlsHovered, setControlsHovered] = useState(false)
   const activeScene = heroScenes[scene]
   const activeVariant = variantByScene[scene]
+  // 首屏图片加载策略：仅 LCP 首图立即加载，其余场景图在浏览器空闲时预取，
+  // 或在场景/配色被激活时立即补载，避免 9 图叠放抢首屏带宽。
+  const [loadedIds, setLoadedIds] = useState(() => new Set([heroScenes[0].variants[0].id]))
+  useEffect(() => {
+    const prefetchAll = () =>
+      setLoadedIds(new Set(heroScenes.flatMap((s) => s.variants.map((v) => v.id))))
+    if ('requestIdleCallback' in window) {
+      const handle = window.requestIdleCallback(prefetchAll, { timeout: 2500 })
+      return () => window.cancelIdleCallback(handle)
+    }
+    const timer = window.setTimeout(prefetchAll, 1500)
+    return () => window.clearTimeout(timer)
+  }, [])
+  useEffect(() => {
+    const id = heroScenes[scene].variants[activeVariant].id
+    setLoadedIds((current) => (current.has(id) ? current : new Set(current).add(id)))
+  }, [scene, activeVariant])
 
   // 自动切换：默认 6 秒一换；reduced-motion 仅决定初始不播，
   // 暂停按钮手动停/续优先（手动播放不受 reduced-motion 拦截）；
@@ -580,11 +424,14 @@ function Hero() {
               return (
                 <img
                   key={item.id}
-                  src={item.src}
+                  {...(loadedIds.has(item.id)
+                    ? imgProps(item.src, '(max-width: 1240px) 100vw, 1180px')
+                    : { 'data-src': item.src })}
                   alt={isActive ? item.alt : ''}
                   aria-hidden={isActive ? undefined : true}
                   className={`herov3-img-${sceneItem.id} herov3-img-${item.id}${isActive ? ' active' : ''}`}
                   loading={sceneIndex === 0 && variantIndex === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={sceneIndex === 0 && variantIndex === 0 ? 'high' : undefined}
                 />
               )
             }),
@@ -764,7 +611,7 @@ function SpecNarrative() {
       </div>
 
       <figure className="spec-divider">
-        <img src={heroAssets.snowDivider} alt="滑雪头盔" loading="lazy" />
+        <img {...imgProps(heroAssets.snowDivider, '(max-width: 860px) 58vw, 560px')} alt="滑雪头盔" loading="lazy" />
         <figcaption>
           <span>SNOW SERIES</span>
           <strong>滑雪头盔 · 可配合 ASTM / CE 测试需求</strong>
@@ -775,26 +622,13 @@ function SpecNarrative() {
   )
 }
 
-function TrustStats() {
-  return (
-    <section className="trust-strip section-offset" aria-label="信任数据">
-      {stats.map(([num, label], index) => (
-        <Reveal key={label} delay={index * 0.04} className="stat-card">
-          <strong>{num}</strong>
-          <span>{label}</span>
-        </Reveal>
-      ))}
-    </section>
-  )
-}
-
 function CompanyIntro() {
   return (
     <section className="intro-panel section-offset" aria-label="公司简介">
       <Reveal className="intro-card">
         <div className="intro-media">
-          <img src="/hongtu-new/optimized/factory-aerial.jpg" alt="宏途工厂厂区航拍" loading="lazy" />
-          <img src="/hongtu-new/optimized/company-reception-clean.jpg" alt="宏途公司前台" loading="lazy" />
+          <img {...imgProps('/hongtu-new/optimized/factory-aerial.jpg', '(max-width: 860px) 100vw, 520px')} alt="宏途工厂厂区航拍" loading="lazy" />
+          <img {...imgProps(img.reception, '(max-width: 860px) 100vw, 520px')} alt="宏途公司前台" loading="lazy" />
         </div>
         <div className="intro-body">
         <p className="eyebrow">Company Profile</p>
@@ -844,7 +678,7 @@ function About() {
           <div className="capability-grid capability-lines">
             {capabilities.map(([title, text, Icon, image], index) => (
               <Reveal key={title} delay={index * 0.04} className="capability-card">
-                <img className="capability-photo" src={image} alt={`${title}实拍`} loading="lazy" />
+                <img className="capability-photo" {...imgProps(image, '(max-width: 760px) 100vw, 560px')} alt={`${title}实拍`} loading="lazy" />
                 <span className="capability-index">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -893,7 +727,7 @@ function ProductLineCard({ product, delay }) {
   return (
     <Reveal delay={delay} className="product-line-card">
       <a href="/gallery" aria-label={`查看${name}更多产品`}>
-        <img src={gallery[0]} alt={`${name}代表产品`} loading="lazy" />
+        <img {...imgProps(gallery[0], '(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 380px')} alt={`${name}代表产品`} loading="lazy" />
       </a>
       <div>
         <h3>{name}</h3>
@@ -907,60 +741,6 @@ function ProductLineCard({ product, delay }) {
   )
 }
 
-function ProductCard({ product, delay }) {
-  const [active, setActive] = useState(0)
-  const { name, desc, scene, custom, cert, dev, gallery } = product
-
-  const changeImage = (event, direction) => {
-    event.preventDefault()
-    event.stopPropagation()
-    setActive((current) => (current + direction + gallery.length) % gallery.length)
-  }
-
-  return (
-    <Reveal delay={delay} className="product-card">
-      <div className="product-gallery">
-        <div className="product-image product-image-main">
-          <img src={gallery[active]} alt={`${name}产品图 ${active + 1}`} loading="lazy" />
-        </div>
-        <button className="gallery-btn gallery-prev" type="button" onClick={(event) => changeImage(event, -1)} aria-label={`查看上一张${name}图片`}>
-          ‹
-        </button>
-        <button className="gallery-btn gallery-next" type="button" onClick={(event) => changeImage(event, 1)} aria-label={`查看下一张${name}图片`}>
-          ›
-        </button>
-        <div className="gallery-dots" aria-label={`${name}图片进度`}>
-          {gallery.map((src, index) => (
-            <button
-              key={src}
-              type="button"
-              className={index === active ? 'active' : ''}
-              onClick={(event) => {
-                event.preventDefault()
-                event.stopPropagation()
-                setActive(index)
-              }}
-              aria-label={`切换到第 ${index + 1} 张${name}图片`}
-            />
-          ))}
-        </div>
-      </div>
-      <div className="product-copy">
-        <h3>{name}</h3>
-        <p>{desc}</p>
-        <dl>
-          <div><dt>适用场景</dt><dd>{scene}</dd></div>
-          <div><dt>可定制内容</dt><dd>{custom}</dd></div>
-          <div><dt>认证支持</dt><dd>{cert}</dd></div>
-          <div><dt>开发方式</dt><dd>{dev}</dd></div>
-        </dl>
-      </div>
-    </Reveal>
-  )
-}
-
-// v6 产品热点说明（借 GPT 版热点版式）：以真实型号 72LD 为例，
-// 文案只写通用设计语言，不编造参数、认证与性能数字。
 const productHotspots = [
   {
     id: 'shell',
@@ -1001,7 +781,7 @@ function ProductHotspot() {
       />
       <div className="hotspot-layout">
         <Reveal className="hotspot-stage">
-          <img src="/hongtu-selected/normalized/road-72ld-dark-side.jpg" alt="72LD 公路骑行头盔侧面" loading="lazy" />
+          <img {...imgProps('/hongtu-selected/normalized/road-72ld-dark-side.jpg', '(max-width: 860px) 100vw, 700px')} alt="72LD 公路骑行头盔侧面" loading="lazy" />
           {productHotspots.map((item, index) => (
             <button
               key={item.id}
@@ -1020,7 +800,7 @@ function ProductHotspot() {
         <div className="hotspot-list">
           {productHotspots.map((item, index) => (
             <Reveal key={item.id} delay={index * 0.04} className={index === active ? 'hotspot-item active' : 'hotspot-item'}>
-              <button type="button" onClick={() => setActive(index)} aria-pressed={index === active}>
+              <button type="button" onClick={() => setActive(index)} aria-expanded={index === active}>
                 <span>{item.num}</span>
                 <strong>{item.title}</strong>
                 <ChevronDown className={index === active ? 'rotate' : ''} size={17} />
@@ -1067,7 +847,7 @@ function ApplicationScenarios() {
         <div className="scenario-media">
           {scenarios.map(([title, text, src], index) => (
             <Reveal key={title} delay={index * 0.04} className={index === 0 ? 'scenario-card scenario-card-large' : 'scenario-card'}>
-              <img src={src} alt={`${text}场景图`} loading="lazy" />
+              <img {...imgProps(src, '(max-width: 1120px) 100vw, 560px')} alt={`${text}场景图`} loading="lazy" />
               <div>
                 <span>{title}</span>
                 <strong>{text}</strong>
@@ -1117,6 +897,7 @@ function FactorySection() {
 
 function Certs() {
   const [preview, setPreview] = useState(null)
+  const modalRef = useModalA11y(Boolean(preview), () => setPreview(null))
 
   return (
     <section id="certs" className="section section-offset cert-section">
@@ -1139,7 +920,7 @@ function Certs() {
         {certDocs.map(([name, product, lab, market, status, src], index) => (
           <Reveal key={name} delay={index * 0.035} className="cert-doc-card">
             <button type="button" className="cert-thumb" onClick={() => setPreview([name, src])} aria-label={`查看${name}证书资料`}>
-              <img src={src} alt={`${name}证书资料`} loading="lazy" />
+              <img {...imgProps(src, '(max-width: 760px) 50vw, 280px')} alt={`${name}证书资料`} loading="lazy" />
             </button>
             <div>
               <FileCheck2 size={19} />
@@ -1153,13 +934,13 @@ function Certs() {
         ))}
       </div>
       {preview && (
-        <div className="cert-modal" role="dialog" aria-modal="true" aria-label={`${preview[0]}证书预览`}>
+        <div className="cert-modal" role="dialog" aria-modal="true" aria-label={`${preview[0]}证书预览`} ref={modalRef}>
           <button className="cert-modal-backdrop" type="button" onClick={() => setPreview(null)} aria-label="关闭证书预览" />
           <div className="cert-modal-panel">
             <button className="cert-modal-close" type="button" onClick={() => setPreview(null)} aria-label="关闭">
               <X size={20} />
             </button>
-            <img src={preview[1]} alt={`${preview[0]}证书放大预览`} />
+            <img {...imgProps(preview[1], '(max-width: 760px) 90vw, 488px')} alt={`${preview[0]}证书放大预览`} />
             <p>{preview[0]} · 资料预览，正式合作请以原件和项目适用范围确认为准。</p>
           </div>
         </div>
@@ -1309,7 +1090,7 @@ function FAQ() {
       <div className="faq-list">
         {faqs.map(([question, answer], index) => (
           <Reveal key={question} delay={index * 0.025} className="faq-item">
-            <button type="button" onClick={() => setOpen(open === index ? -1 : index)}>
+            <button type="button" aria-expanded={open === index} onClick={() => setOpen(open === index ? -1 : index)}>
               <span>{question}</span>
               <ChevronDown className={open === index ? 'rotate' : ''} size={18} />
             </button>
@@ -1333,7 +1114,7 @@ function FAQ() {
 function Contact() {
   return (
     <section id="contact" className="contact-section section-offset">
-      <img src={img.workshop} alt="宏途生产车间" loading="lazy" />
+      <img {...imgProps(img.workshop, '100vw')} alt="宏途生产车间" loading="lazy" />
       <div className="contact-mask" />
       <div className="contact-layout">
         <Reveal className="contact-copy">
@@ -1362,7 +1143,7 @@ function Contact() {
             </div>
           </div>
           <div className="qr-card">
-            <img src={img.wechatQr} alt="微信二维码" loading="lazy" />
+            <img {...imgProps(img.wechatQr, '168px')} alt="微信二维码" loading="lazy" />
             <div>
               <strong>微信咨询</strong>
               <span>扫码添加微信，发送产品图片、产品编号、目标市场、预计数量和定制需求。</span>
@@ -1412,6 +1193,7 @@ function Footer() {
 
 function MobileContactBar() {
   const [wechatOpen, setWechatOpen] = useState(false)
+  const modalRef = useModalA11y(wechatOpen, () => setWechatOpen(false))
 
   return (
     <>
@@ -1434,7 +1216,7 @@ function MobileContactBar() {
         </a>
       </div>
       {wechatOpen && (
-        <div className="wechat-modal" role="dialog" aria-modal="true" aria-label="微信咨询">
+        <div className="wechat-modal" role="dialog" aria-modal="true" aria-label="微信咨询" ref={modalRef}>
           <button className="wechat-modal-backdrop" type="button" onClick={() => setWechatOpen(false)} aria-label="关闭微信咨询弹窗" />
           <div className="wechat-modal-panel">
             <button className="wechat-modal-close" type="button" onClick={() => setWechatOpen(false)} aria-label="关闭">
@@ -1443,155 +1225,12 @@ function MobileContactBar() {
             <p className="eyebrow">Wechat Inquiry</p>
             <h2>微信咨询</h2>
             <p>扫码添加微信，请发送产品类型、目标市场、预计数量和参考图片。</p>
-            <img src={img.wechatQr} alt="微信咨询二维码" />
+            <img {...imgProps(img.wechatQr, '260px')} alt="微信咨询二维码" />
             <button className="btn light" type="button" onClick={() => setWechatOpen(false)}>关闭</button>
           </div>
         </div>
       )}
     </>
-  )
-}
-
-function GalleryPage() {
-  const [category, setCategory] = useState('全部')
-  const [preview, setPreview] = useState(null)
-  const [copiedId, setCopiedId] = useState('')
-  const visibleItems = category === '全部' ? galleryItems : galleryItems.filter((item) => item.category === category)
-
-  useEffect(() => {
-    document.title = '运动头盔产品图库｜自行车头盔、儿童头盔、滑雪头盔 ODM/OEM 款式选型'
-    setMetaDescription('查看宏途运动头盔部分现有产品款式，覆盖自行车头盔、城市通勤头盔、儿童头盔、滑雪头盔、轮滑滑板头盔，支持 LOGO、颜色、包装、认证测试与 ODM/OEM 定制。')
-  }, [])
-
-  function handleCopyProductId(id) {
-    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(id).catch(() => {})
-    }
-    setCopiedId(id)
-    window.setTimeout(() => setCopiedId(''), 1600)
-  }
-
-  return (
-    <main>
-      <header className="gallery-nav">
-        <a href="/" className="brand">
-          <img src={img.logo} alt="Hongtu Sport logo" />
-          <span>HONGTU</span>
-        </a>
-        <div>
-          <a href="/">返回首页</a>
-          <LanguageSelector />
-          <a className="nav-cta" href="/#contact" onClick={goToHomeContact}>获取报价</a>
-        </div>
-      </header>
-      <section className="gallery-hero">
-        <div className="gallery-hero-layout">
-          <Reveal>
-            <p className="eyebrow">Product Gallery</p>
-            <h1>
-              <span>完整产品图库</span>
-              <span>按类别快速选型</span>
-            </h1>
-            <p>以下展示部分现有运动头盔款式，适合品牌方、采购商和跨境卖家在打样前进行方向筛选。具体颜色、LOGO、结构、包装和认证要求可进一步沟通确认。</p>
-            <div className="gallery-hero-actions">
-              <a className="btn light" href="/#contact" onClick={goToHomeContact}>联系工厂获取报价<ArrowRight size={16} /></a>
-              <a className="btn ghost" href="/">返回官网首页</a>
-            </div>
-          </Reveal>
-          <Reveal delay={0.08} className="gallery-hero-image">
-            <img src={img.lifestyleGallery} alt="宏途骑行头盔真实骑行场景" loading="eager" />
-            <div>
-              <span>REAL RIDING SCENARIO</span>
-              <strong>Product selection with market-ready visual reference.</strong>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-      <section className="gallery-section">
-        <div className="gallery-section-inner">
-          <div className="gallery-filter" aria-label="产品分类筛选">
-            {galleryCategories.map((item) => (
-              <button key={item} type="button" className={item === category ? 'active' : ''} onClick={() => setCategory(item)}>
-                {item}
-              </button>
-            ))}
-          </div>
-          <div className="gallery-count">
-            <span>{visibleItems.length} 款图片 · 点击图片可放大查看</span>
-            <a href="/#contact" onClick={goToHomeContact}>发送目标款式编号，获取报价</a>
-          </div>
-          <div className="gallery-grid">
-            {visibleItems.map((item, index) => (
-              <Reveal key={`${item.id}-${item.src}`} delay={index * 0.01} className="gallery-item">
-                <button className="gallery-image-button" type="button" onClick={() => setPreview(item)} aria-label={`查看${item.id}大图`}>
-                  <img src={item.src} alt={`${item.category} ${item.id}`} loading="lazy" />
-                </button>
-                <div className="gallery-card-body">
-                  <div className="gallery-card-head">
-                    <div>
-                      <span>{item.id}</span>
-                      <h3>{item.category}</h3>
-                    </div>
-                  </div>
-                  <p className="gallery-card-summary">{gallerySummary(item)}</p>
-                  <div className="gallery-tags" aria-label={`${item.id}产品标签`}>
-                    {galleryTags(item).map((tag) => <span key={tag}>{tag}</span>)}
-                  </div>
-                  <div className="gallery-card-actions">
-                    <button className="gallery-copy-btn" type="button" onClick={() => handleCopyProductId(item.id)}>
-                      {copiedId === item.id ? '产品编号已复制' : '复制产品编号'}
-                    </button>
-                    <a className="gallery-mail-btn" href={productInquiryHref(item)}>发送此款询盘</a>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal className="gallery-inquiry-panel">
-            <div>
-              <p className="eyebrow">Inquiry Guidance</p>
-              <h2>没有找到完全匹配的款式？</h2>
-              <span>可以发送参考图片、目标市场、预计数量、LOGO / 包装需求。宏途可基于现有模具快速选型，也可评估来样开发和模具定制方案。</span>
-            </div>
-            <a className="btn light" href="/#contact" onClick={goToHomeContact}>查看联系方式<ArrowRight size={16} /></a>
-          </Reveal>
-        </div>
-      </section>
-      {preview && (
-        <div className="cert-modal" role="dialog" aria-modal="true" aria-label={`${preview.id}产品预览`}>
-          <button className="cert-modal-backdrop" type="button" onClick={() => setPreview(null)} aria-label="关闭产品预览" />
-          <div className="gallery-modal-panel">
-            <button className="cert-modal-close" type="button" onClick={() => setPreview(null)} aria-label="关闭">
-              <X size={20} />
-            </button>
-            <img src={preview.src} alt={`${preview.category} ${preview.id}大图`} />
-            <div>
-              <span>{preview.id}</span>
-              <h3>{preview.category}</h3>
-              <p>{preview.desc}</p>
-              <dl>
-                <div><dt>产品编号</dt><dd>{preview.id}</dd></div>
-                <div><dt>产品类别</dt><dd>{preview.category}</dd></div>
-                <div><dt>适用场景</dt><dd>{preview.scene}</dd></div>
-                <div><dt>可定制内容</dt><dd>{preview.custom}</dd></div>
-                <div><dt>认证支持</dt><dd>{preview.cert}</dd></div>
-                <div><dt>目标市场</dt><dd>按客户销售区域与目标标准确认</dd></div>
-                <div><dt>开发方式</dt><dd>{preview.dev}</dd></div>
-                <div><dt>包装方式</dt><dd>支持彩盒、说明书、吊牌、外箱标签等方案</dd></div>
-              </dl>
-              <div className="gallery-modal-actions">
-                <button className="gallery-copy-btn" type="button" onClick={() => handleCopyProductId(preview.id)}>
-                  {copiedId === preview.id ? '产品编号已复制' : '复制产品编号'}
-                </button>
-                <a className="btn light" href={productInquiryHref(preview)}>发送此款询盘<ArrowRight size={16} /></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-      <Footer />
-      <MobileContactBar />
-    </main>
   )
 }
 
@@ -1663,7 +1302,13 @@ function App() {
   }
 
   if (pathname === '/') return <HomePage />
-  if (pathname === '/gallery') return <GalleryPage />
+  if (pathname === '/gallery') {
+    return (
+      <Suspense fallback={null}>
+        <GalleryPage Reveal={Reveal} LanguageSelector={LanguageSelector} Footer={Footer} MobileContactBar={MobileContactBar} />
+      </Suspense>
+    )
+  }
 
   return <NotFound />
 }
