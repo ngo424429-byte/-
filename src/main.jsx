@@ -81,7 +81,7 @@ const img = {
   workshop: '/hongtu-new/optimized/workshop-wide.jpg',
   equipment: '/hongtu-new/optimized/equipment-room.jpg',
   logo: '/hongtu-assets/hongtu-072.png',
-  wechatQr: '/hongtu-new/wechat-qr-dai.jpg',
+  wechatQr: '/hongtu-new/wechat-qr-crop.jpg',
   lifestyleGallery: '/hongtu-new/optimized/lifestyle-gallery-hero.jpg',
   lifestyleRiding: '/hongtu-new/optimized/lifestyle-riding-pair.jpg',
   lifestyleFemale: '/hongtu-new/optimized/lifestyle-female-rider.jpg',
@@ -96,7 +96,7 @@ const heroAssets = {
     { id: '72ld-white', label: '72LD 白', src: '/hongtu-selected/road-72ld-white-side.jpg', dot: '#f3efe6' },
     { id: '70ld-blackgold', label: '70LD 黑金', src: '/hongtu-selected/road-70ld-black-gold.jpg', dot: '#b99a5b' },
   ],
-  snowDivider: '/hongtu-selected/snow-black-side.jpg',
+  snowDivider: '/hongtu-selected/normalized/snow-pink-side.jpg',
 }
 
 const stats = [
@@ -129,12 +129,12 @@ const projectStartItems = [
 ]
 
 const products = [
-  ['自行车头盔', '适合骑行品牌、跨境渠道和运动零售客户。', '城市骑行、公路入门、日常运动', 'LOGO、颜色、内衬、织带、包装', '可配合 CE / CPSC 等测试需求', '支持现有模具快速打样', ['/hongtu-selected/road-70ld-blue-01.jpg', '/hongtu-selected/road-70ld-white-01.jpg', '/hongtu-selected/road-72ld-dark-side.jpg', '/hongtu-selected/bike-black-front.jpg', '/hongtu-selected/bike-white-side.jpg']],
-  ['城市通勤头盔', '适合城市骑行、日常通勤、轻运动品牌与跨境渠道客户。', '城市通勤、共享出行、日常骑行', 'LOGO、颜色、内衬、织带、包装', '可根据目标市场配合测试', '支持现有模具快速打样', ['/hongtu-selected/city-black-visor.jpg', '/hongtu-selected/city-white-visor.jpg', '/hongtu-selected/city-white-shell.jpg', '/hongtu-selected/bike-white-side.jpg', '/hongtu-selected/road-70ld-white-side.jpg']],
-  ['公路骑行头盔', '适合骑行装备品牌、俱乐部渠道和训练入门产品线。', '公路骑行、周末训练、运动渠道', '外壳配色、LOGO、内衬、织带', '可配合 CE / CPSC 等测试需求', '可按项目评估开发方式', ['/hongtu-selected/road-72ld-dark-side.jpg', '/hongtu-selected/road-72ld-white-side.jpg', '/hongtu-selected/road-72ld-black-side.jpg', '/hongtu-selected/road-70ld-black-gold.jpg', '/hongtu-selected/road-70ld-blue-01.jpg']],
-  ['儿童头盔', '适合儿童运动、防护用品、平衡车和礼品渠道客户。', '儿童骑行、平衡车、滑行运动', '图案、尺码、内衬、包装', '按目标市场配合儿童产品测试', '现有款可快速评估打样', ['/hongtu-selected/kid-animal-blue.jpg', '/hongtu-selected/kid-unicorn-orange.jpg', '/hongtu-selected/kid-unicorn-green.jpg', '/hongtu-selected/skate-black-pink.jpg', '/hongtu-selected/skate-black-gold.jpg']],
-  ['滑雪头盔', '适合雪具品牌、户外渠道和季节性运动产品采购。', '滑雪、户外运动、防护用品', 'LOGO、内衬、风镜、包装', '可配合 ASTM / CE 等测试需求', '根据结构配置评估打样', ['/hongtu-selected/snow-black-side.jpg', '/hongtu-selected/snow-white-side.jpg', '/hongtu-selected/snow-pink-side.jpg', '/hongtu-selected/city-white-shell.jpg', '/hongtu-selected/city-black-visor.jpg']],
-  ['轮滑 / 滑板头盔', '适合青少年运动、线下零售、跨境平台和渠道客户。', '轮滑、滑板、平衡车、轻运动', '颜色、LOGO、织带、包装', '可根据销售区域配合测试', '支持批量与多尺码方案', ['/hongtu-selected/skate-black-pink.jpg', '/hongtu-selected/skate-black-gold.jpg', '/hongtu-selected/kid-animal-blue.jpg', '/hongtu-selected/kid-unicorn-green.jpg', '/hongtu-selected/city-white-shell.jpg']],
+  ['自行车头盔', '适合骑行品牌、跨境渠道和运动零售客户。', '城市骑行、公路入门、日常运动', 'LOGO、颜色、内衬、织带、包装', '可配合 CE / CPSC 等测试需求', '支持现有模具快速打样', ['/hongtu-selected/normalized/road-70ld-blue-01.jpg', '/hongtu-selected/normalized/road-70ld-white-01.jpg', '/hongtu-selected/normalized/road-72ld-dark-side.jpg', '/hongtu-selected/normalized/bike-black-front.jpg', '/hongtu-selected/normalized/bike-white-side.jpg']],
+  ['城市通勤头盔', '适合城市骑行、日常通勤、轻运动品牌与跨境渠道客户。', '城市通勤、共享出行、日常骑行', 'LOGO、颜色、内衬、织带、包装', '可根据目标市场配合测试', '支持现有模具快速打样', ['/hongtu-selected/normalized/city-black-visor.jpg', '/hongtu-selected/normalized/city-white-visor.jpg', '/hongtu-selected/normalized/city-white-shell.jpg', '/hongtu-selected/normalized/bike-white-side.jpg', '/hongtu-selected/normalized/road-70ld-white-side.jpg']],
+  ['公路骑行头盔', '适合骑行装备品牌、俱乐部渠道和训练入门产品线。', '公路骑行、周末训练、运动渠道', '外壳配色、LOGO、内衬、织带', '可配合 CE / CPSC 等测试需求', '可按项目评估开发方式', ['/hongtu-selected/normalized/road-72ld-dark-side.jpg', '/hongtu-selected/normalized/road-72ld-white-side.jpg', '/hongtu-selected/normalized/road-72ld-black-side.jpg', '/hongtu-selected/normalized/road-70ld-black-gold.jpg', '/hongtu-selected/normalized/road-70ld-blue-01.jpg']],
+  ['儿童头盔', '适合儿童运动、防护用品、平衡车和礼品渠道客户。', '儿童骑行、平衡车、滑行运动', '图案、尺码、内衬、包装', '按目标市场配合儿童产品测试', '现有款可快速评估打样', ['/hongtu-selected/normalized/kid-animal-blue.jpg', '/hongtu-selected/normalized/kid-unicorn-orange.jpg', '/hongtu-selected/normalized/kid-unicorn-green.jpg', '/hongtu-selected/normalized/skate-black-pink.jpg', '/hongtu-selected/normalized/skate-black-gold.jpg']],
+  ['滑雪头盔', '适合雪具品牌、户外渠道和季节性运动产品采购。', '滑雪、户外运动、防护用品', 'LOGO、内衬、风镜、包装', '可配合 ASTM / CE 等测试需求', '根据结构配置评估打样', ['/hongtu-selected/normalized/snow-black-side.jpg', '/hongtu-selected/normalized/snow-white-side.jpg', '/hongtu-selected/normalized/snow-pink-side.jpg', '/hongtu-selected/normalized/city-white-shell.jpg', '/hongtu-selected/normalized/city-black-visor.jpg']],
+  ['轮滑 / 滑板头盔', '适合青少年运动、线下零售、跨境平台和渠道客户。', '轮滑、滑板、平衡车、轻运动', '颜色、LOGO、织带、包装', '可根据销售区域配合测试', '支持批量与多尺码方案', ['/hongtu-selected/normalized/skate-black-pink.jpg', '/hongtu-selected/normalized/skate-black-gold.jpg', '/hongtu-selected/normalized/kid-animal-blue.jpg', '/hongtu-selected/normalized/kid-unicorn-green.jpg', '/hongtu-selected/normalized/city-white-shell.jpg']],
 ]
 
 const galleryItems = products.flatMap(([category, desc, scene, custom, cert, dev, gallery], categoryIndex) =>
@@ -471,7 +471,7 @@ function Hero() {
 
         <div className="herov3-foot" data-hero-rise>
           <div className="herov3-copy">
-            <p>面向品牌方、跨境卖家与渠道客户。选型、打样、认证与量产，一站对接。</p>
+            <p>面向品牌方、跨境卖家与渠道客户。<br />选型、打样、认证与量产，一站对接。</p>
             <div className="herov3-colorways" role="group" aria-label="切换头盔配色">
               {heroColorways.map((item, index) => (
                 <button
@@ -669,10 +669,16 @@ function CompanyIntro() {
   return (
     <section className="intro-panel section-offset" aria-label="公司简介">
       <Reveal className="intro-card">
+        <div className="intro-media">
+          <img src="/hongtu-new/optimized/factory-aerial.jpg" alt="宏途工厂厂区航拍" loading="lazy" />
+          <img src="/hongtu-new/optimized/company-reception-clean.jpg" alt="宏途公司前台" loading="lazy" />
+        </div>
+        <div className="intro-body">
         <p className="eyebrow">Company Profile</p>
-        <h2>真实工厂背景，支撑长期 ODM / OEM 合作</h2>
+        <h2>真实工厂背景，<br />支撑长期 ODM / OEM 合作</h2>
         <div className="intro-text">
           {companyIntro.map((text) => <p key={text}>{text}</p>)}
+        </div>
         </div>
       </Reveal>
     </section>
@@ -713,8 +719,9 @@ function About() {
             text="宏途服务品牌客户、跨境卖家与渠道客户，围绕运动头盔产品提供研发打样、生产制造、品质检验和出口交付支持。"
           />
           <div className="capability-grid capability-lines">
-            {capabilities.map(([title, text, Icon], index) => (
+            {capabilities.map(([title, text, Icon, image], index) => (
               <Reveal key={title} delay={index * 0.04} className="capability-card">
+                <img className="capability-photo" src={image} alt={`${title}实拍`} loading="lazy" />
                 <span className="capability-index">{String(index + 1).padStart(2, '0')}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -766,7 +773,6 @@ function ProductLineCard({ product, delay }) {
         <img src={gallery[0]} alt={`${name}代表产品`} loading="lazy" />
       </a>
       <div>
-        <span>ODM / OEM PROCUREMENT FILE</span>
         <h3>{name}</h3>
         <p>{desc}</p>
         <div className="product-line-tags" aria-label={`${name}快速标签`}>
@@ -910,7 +916,7 @@ function Certs() {
       <SectionHead
         eyebrow="Certification Support"
         title="面向不同市场的认证与测试支持"
-        text="认证信息需要按产品型号、销售区域和测试机构最终确认。页面仅展示现有资料和可配合方向，不虚构证书编号。"
+        text="认证信息按产品型号、销售区域和测试机构逐项确认，以下为现有资料与可配合方向。"
       />
       <div className="cert-matrix">
         {certMatrix.map(([market, standard, status], index) => (
@@ -961,7 +967,7 @@ function Custom() {
       <SectionHead
         eyebrow="ODM / OEM Service"
         title="支持从品牌贴牌到包装出货的一站式定制"
-        text="不把定制做成电商详情页，而是围绕品牌客户真正关心的标识、配色、配置、包装、样品和批量交付展开。"
+        text="围绕品牌客户关心的标识、配色、配置、包装、样品和批量交付，提供完整定制支持。"
       />
       <div className="service-grid">
         {customServices.map(([title, text, Icon], index) => (
@@ -1013,7 +1019,7 @@ function FAQ() {
 function Contact() {
   return (
     <section id="contact" className="contact-section section-offset">
-      <img src={img.equipment} alt="宏途生产设备与车间环境" loading="lazy" />
+      <img src={img.workshop} alt="宏途生产车间" loading="lazy" />
       <div className="contact-mask" />
       <div className="contact-layout">
         <Reveal className="contact-copy">

@@ -5798,3 +5798,150 @@ h1, h2 {
   .marquee-track { animation: none; }
   .spec-divider img { transform: none; }
 }
+
+/* ===== v5整改: 图片统一/字体定死/衔接过渡/砍重复/可信度 ===== */
+/* 2. 字体:全站一套无衬线,英文眉题等宽降级为灰 */
+body, p, li, dd, dt, span, a, button, input, select { font-family: "Avenir Next","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; }
+h1,h2,h3,h4,strong { font-family: "Avenir Next","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; font-weight: 800; }
+.eyebrow, .spec-block-tag, .spec-table-head span, .marquee-item { font-family: var(--mono); }
+.eyebrow { color: rgba(140,140,140,.95); letter-spacing:.18em; }
+#products .eyebrow, .dark-band .eyebrow { color: rgba(243,239,230,.55); }
+h2, .section-head h2, .intro-card h2 { text-wrap: balance; }
+p, .lead, .product-line-card p, .gallery-card-summary { text-wrap: pretty; }
+.herov3-title { letter-spacing: 0; }
+.herov3-copy p { text-wrap: balance; }
+
+/* 5. 按钮统一:8px圆角一套,金只给主CTA */
+.btn, .nav-cta, .nav-mobile-cta, .gallery-mail-btn, .gallery-copy-btn, .gallery-filter button {
+  border-radius: 8px !important;
+}
+.btn { min-height: 46px; padding-inline: 1.25rem; font-weight: 700; }
+.btn.light, .btn.primary { background: var(--accent); color: #141005; border-color: transparent; }
+.btn.ghost { background: transparent; border: 1px solid rgba(160,160,160,.5); color: inherit; }
+.gallery-filter button { border: 1px solid rgba(20,20,20,.18); background: transparent; color: #333; min-height: 40px; padding: 0 1rem; }
+.gallery-filter button.active { background: #141414; color: #f3efe6; border-color: #141414; }
+.spec-block a, .product-line-link { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(185,154,91,.7); }
+
+/* logo放大可读(黑logo在暗导航反白) */
+.brand img { height: 34px; width: auto; filter: invert(1); }
+.brand { gap: .6rem; font-weight: 800; letter-spacing: .08em; }
+
+/* 1. 产品图统一容器:浅灰底+contain+统一内边距 */
+.product-line-card > a, .gallery-image-button, .product-image-main {
+  display: block; background: #e9e7e2; aspect-ratio: 4/3; overflow: hidden;
+}
+.product-line-card > a img, .gallery-image-button img, .product-image-main img {
+  width: 100%; height: 100%; object-fit: contain; padding: 7%;
+  box-sizing: border-box; mix-blend-mode: multiply;
+}
+.product-line-card { border-radius: 10px; overflow: hidden; }
+.gallery-item { border-radius: 10px; overflow: hidden; }
+.gallery-card-body { padding: 1rem 1.1rem 1.15rem; }
+
+/* 雪盔分隔带:浅色面板全盔contain,不裁不糊 */
+.spec-divider { background: #e9e7e2; display: flex; align-items: center; min-height: 340px; }
+.spec-divider img {
+  width: 46%; height: 380px; margin-left: auto; object-fit: contain; object-position: center;
+  transform: none; filter: none; mix-blend-mode: multiply; padding: 1.5rem 4rem 1.5rem 0; box-sizing: border-box;
+}
+.spec-divider::after { background: linear-gradient(180deg,#070707 0,transparent 56px,transparent calc(100% - 56px),#f3efe6 100%); }
+.spec-divider figcaption { bottom: auto; top: 50%; transform: translateY(-50%); }
+.spec-divider figcaption span { color: #8a8a8a; }
+.spec-divider figcaption strong { color: #141414; font-size: clamp(1.4rem,3vw,2rem); max-width: 16em; text-wrap: balance; }
+
+/* 3. 衔接:统一渐变带过渡+留白压缩约1/3 */
+.section { padding: 5.2rem 1rem 4.6rem; }
+.spec-narrative-inner { padding: 3rem 1rem 3.2rem; }
+.spec-block { padding: 1.4rem 1.4rem 1.5rem; }
+.spec-block-tag { margin-bottom: 1.1rem; }
+.spec-block-tag span { color: rgba(243,239,230,.5); }
+.spec-table-wrap { margin-top: 2.2rem; }
+.spec-table > div { padding: .62rem .2rem; }
+.spec-table dd { font-size: 1.45rem; font-weight: 700; }
+.spec-table dt { font-size: .92rem; }
+.intro-panel { padding: 4rem 1rem 4.2rem; background: linear-gradient(180deg,#f3efe6,#efe9dd); }
+.project-start-section { padding: 3.2rem 1rem 3.6rem; background: linear-gradient(180deg,#efe9dd,#f3efe6); }
+.scenario-section { padding-top: 4.6rem; padding-bottom: 4.6rem; }
+#factory { background: linear-gradient(180deg,#f3efe6,#e9e2d4); }
+.gallery-hero { padding: 3.2rem 1rem 3rem; }
+
+/* 简介图文混排 */
+.intro-card { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.4rem; align-items: start; border-radius: 14px; padding: clamp(1.4rem,3vw,2.4rem); }
+.intro-media { display: grid; gap: .8rem; }
+.intro-media img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 10px; display: block; }
+.intro-text p { line-height: 1.85; margin-bottom: .9rem; }
+
+/* 4. 砍重复:项目启动改横向列表行 */
+.project-start-grid { display: block; border-top: 1px solid rgba(20,20,20,.14); }
+.project-start-card {
+  display: grid; grid-template-columns: 3.2rem 9rem 1fr; align-items: baseline; gap: 1rem;
+  padding: .95rem .2rem; border: 0; border-bottom: 1px solid rgba(20,20,20,.14);
+  background: transparent; box-shadow: none; border-radius: 0; min-height: 0;
+}
+.project-start-card span { font-family: var(--mono); color: #8a8a8a; }
+.project-start-card h3 { margin: 0; }
+.project-start-card p { margin: 0; }
+
+/* 工厂能力图文卡 */
+.capability-card { padding: 0 0 1.2rem; overflow: hidden; border-radius: 10px; min-height: 0; }
+.capability-photo { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; margin-bottom: 1rem; }
+.capability-card .capability-index, .capability-card h3, .capability-card p { margin-inline: 1.2rem; }
+.capability-index { color: rgba(140,140,140,.9); font-family: var(--mono); }
+
+/* 制造流程时间线 */
+.process-roadmap { border-left: 1px solid rgba(20,20,20,.2); margin-left: .6rem; }
+.process-step-card {
+  display: grid; grid-template-columns: 3.4rem 1fr; gap: 1rem; padding: 1rem 0 1rem 1.6rem;
+  border: 0; background: transparent; box-shadow: none; border-radius: 0; position: relative; min-height: 0;
+}
+.process-step-card::before { content:""; position:absolute; left:-5px; top:1.55rem; width:9px; height:9px; border-radius:50%; background:#141414; }
+.process-step-card > span { font-family: var(--mono); color:#8a8a8a; padding-top:.2rem; }
+.process-step-card h3 { margin: 0 0 .3rem; }
+.process-step-card p { margin: 0; }
+
+/* 认证:细线规格书式,证书图放大 */
+.matrix-card { border: 1px solid rgba(243,239,230,.16) !important; background: transparent; border-radius: 10px; box-shadow: none; padding: 1.1rem 1.2rem; min-height: 0; }
+.matrix-card strong { font-size: 1.15rem; }
+.cert-doc-card { border: 1px solid rgba(243,239,230,.16); border-radius: 10px; padding: 1rem; }
+.cert-thumb { display:block; width:100%; background:#e9e7e2; border-radius:8px; overflow:hidden; padding:0; border:0; cursor: zoom-in; }
+.cert-thumb img { width:100%; aspect-ratio: 3/4; object-fit: contain; display:block; }
+
+/* 定制/FAQ收紧 */
+.service-card { min-height: 0; padding: 1.25rem; border-radius: 10px; }
+.faq-item { min-height: 0; border-radius: 10px; }
+.faq-item button { padding: .95rem 1.15rem; font-size: 1rem; }
+.faq-item p { padding: 0 1.15rem 1.05rem; line-height: 1.8; }
+
+/* 联系区提亮+二维码白卡 */
+.contact-section > img { filter: brightness(.72) saturate(.9); }
+.contact-mask { background: linear-gradient(90deg, rgba(7,7,7,.82), rgba(7,7,7,.45) 55%, rgba(7,7,7,.25)); }
+.qr-card { background: #fff; border: 1px solid rgba(20,20,20,.15); border-radius: 12px; padding: 1rem; color: #141414; }
+.qr-card img { width: 168px; height: auto; display: block; border-radius: 6px; }
+.wechat-modal-panel img { width: min(260px,70vw); height: auto; }
+
+/* 页脚压缩+消费者入口降级小字 */
+footer { padding-top: 3rem; }
+.consumer-link { display:block; margin-top:1rem; font-size:.78rem; color:rgba(243,239,230,.45); }
+
+/* gallery导航bug:暗色条白字 */
+.gallery-nav { background: rgba(10,10,10,.92); border: 1px solid rgba(243,239,230,.16); border-radius: 12px; padding: .6rem .9rem; color: #f3efe6; backdrop-filter: blur(12px); }
+.gallery-nav a { color: rgba(243,239,230,.85); }
+.gallery-nav .brand { color: #f3efe6; }
+.gallery-nav .language-selector { color: rgba(243,239,230,.8); border-color: rgba(243,239,230,.2); }
+
+@media (max-width: 860px) {
+  .intro-card { grid-template-columns: 1fr; }
+  .spec-divider { min-height: 300px; }
+  .spec-divider img { width: 58%; height: 300px; padding-right: 1rem; }
+  .spec-divider figcaption { left: 1rem; max-width: 46%; }
+}
+@media (max-width: 760px) {
+  .section { padding: 3.6rem 1rem 3.2rem; }
+  .project-start-card { grid-template-columns: 2.4rem 1fr; }
+  .project-start-card p { grid-column: 2; }
+  .brand img { height: 28px; }
+  .spec-table dd { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spec-divider img { transform: none; }
+}
