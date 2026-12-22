@@ -184,7 +184,7 @@ function handleSectionLink(event, id) {
   scrollToSection(event, id)
 }
 
-function Reveal({ children, className = '', delay = 0 }) {
+function Reveal({ children, className = '', delay = 0, ...props }) {
   const reduceMotion = useReducedMotion()
   return (
     <motion.div
@@ -193,6 +193,7 @@ function Reveal({ children, className = '', delay = 0 }) {
       viewport={{ once: true, margin: '-10%' }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
+      {...props}
     >
       {children}
     </motion.div>
@@ -457,7 +458,7 @@ function Hero() {
               ))}
             </div>
           </div>
-          <a className="btn herov3-cta" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>
+          <a className="btn herov3-cta btn-beam" href="#contact" onClick={(event) => scrollToSection(event, 'contact')}>
             发送需求，获取报价<ArrowRight size={16} />
           </a>
         </div>
@@ -724,8 +725,16 @@ function Products() {
 function ProductLineCard({ product, delay }) {
   const { name, desc, gallery } = product
 
+  // v8 聚光灯卡片:光标位置写进 CSS 变量,光晕样式在 styles.css
+  const handleSpotlight = (event) => {
+    if (event.pointerType !== 'mouse') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
+    event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+  }
+
   return (
-    <Reveal delay={delay} className="product-line-card">
+    <Reveal delay={delay} className="product-line-card" onPointerMove={handleSpotlight}>
       <a href="/gallery" aria-label={`查看${name}更多产品`}>
         <img {...imgProps(gallery[0], '(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 380px')} alt={`${name}代表产品`} loading="lazy" />
       </a>
@@ -1128,7 +1137,7 @@ function Contact() {
             <span><ClipboardCheck size={17} />适合品牌方、采购商、跨境卖家、渠道商、贸易公司及自有品牌项目咨询。</span>
           </div>
           <div className="contact-actions">
-            <a className="btn light" href={mailtoInquiry}>发送邮件询盘<ArrowRight size={16} /></a>
+            <a className="btn light btn-beam" href={mailtoInquiry}>发送邮件询盘<ArrowRight size={16} /></a>
             <a className="btn ghost" href="/gallery">查看现有款式</a>
           </div>
         </Reveal>

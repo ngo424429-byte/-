@@ -3682,3 +3682,123 @@ input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   .gallery-nav .language-selector select { max-width: 62px; }
   .spec-divider figcaption { max-width: 52%; }
 }
+
+/* ===== v8 动效增强:借技法自实现,不引新依赖 =====
+   1. 文字微光 — 借 Motion Primitives Text Shimmer 技法(MIT)
+   2. 流光描边 — 借 Libraries.dev Border Beam 技法(MIT)
+   3. 聚光灯卡片 — 借 Aceternity Spotlight 交互想法,代码自写 */
+
+/* 1. 首屏主标题香槟金微光:米白底字,一道窄金光 7s 缓扫;em 的 ODM/OEM 保持实心金 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .herov3-title {
+    background-image: linear-gradient(
+      100deg,
+      var(--text) 0%,
+      var(--text) 42%,
+      #d9be85 50%,
+      var(--accent) 54%,
+      var(--text) 62%,
+      var(--text) 100%
+    );
+    background-size: 220% 100%;
+    background-position: 120% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hero-title-shimmer 7s ease-in-out infinite;
+  }
+  .herov3-title em {
+    -webkit-text-fill-color: var(--accent);
+  }
+}
+@keyframes hero-title-shimmer {
+  0%, 18% { background-position: 120% 0; }
+  55%, 100% { background-position: -60% 0; }
+}
+
+/* 2. 主 CTA 流光描边:conic 渐变光点沿 8px 圆角边框绕行,环形遮罩只留描边 */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.btn-beam {
+  position: relative;
+  isolation: isolate;
+}
+.btn-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 250deg,
+    rgba(185, 154, 91, 0.25) 300deg,
+    #f4e3ba 338deg,
+    #fff8e6 352deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: btn-beam-spin 4.5s linear infinite;
+}
+@keyframes btn-beam-spin {
+  to { --beam-angle: 360deg; }
+}
+
+/* 3. 产品卡聚光灯:光晕层在内容之下,不盖浅灰底 multiply 产品图 */
+.product-line-card {
+  position: relative;
+}
+.product-line-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(185, 154, 91, 0.16),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.product-line-card > a,
+.product-line-card > div {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-line-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* v8 三件在减少动态下全静止:标题回实心米白、描边停转淡显、聚光灯不亮 */
+@media (prefers-reduced-motion: reduce) {
+  .herov3-title {
+    animation: none;
+    background-image: none;
+    -webkit-text-fill-color: var(--text);
+  }
+  .herov3-title em {
+    -webkit-text-fill-color: var(--accent);
+  }
+  .btn-beam::before {
+    animation: none;
+    opacity: 0.55;
+  }
+  .product-line-card::after {
+    transition: none;
+  }
+  .product-line-card:hover::after {
+    opacity: 0;
+  }
+}
