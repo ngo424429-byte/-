@@ -167,10 +167,23 @@ function scrollToSection(event, id) {
   const target = document.getElementById(id)
   if (!target) return
   if (lenisInstance) {
-    const offset = window.innerWidth <= 760 ? -126 : -150
-    lenisInstance.scrollTo(target, { offset, duration: 1.1 })
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+    const scroller = lenisInstance
+    scroller.scrollTo(target, {
+      duration: 1.1,
+      onComplete: () => {
+        // Recheck after lazy sections have settled during a long jump.
+        requestAnimationFrame(() => {
+          if (scroller !== lenisInstance || !target.isConnected) return
+          if (Math.abs(target.getBoundingClientRect().top - margin) > 2) {
+            scroller.resize()
+            scroller.scrollTo(target, { immediate: true })
+          }
+        })
+      },
+    })
   } else {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    target.scrollIntoView({ behavior: 'auto', block: 'start' })
   }
   window.history.pushState(null, '', `#${id}`)
 }
