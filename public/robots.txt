@@ -1,0 +1,5 @@
+# 正式域名绑定后，把下面域名换成正式域名
+User-agent: *
+Allow: /
+
+Sitemap: https://kappa-weld.vercel.app/sitemap.xml
